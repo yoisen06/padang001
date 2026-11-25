@@ -1,0 +1,13 @@
+strategy,timestamp,tasks,failed,makespan_s,sum_task_time_s,avg_waiting_s,avg_turnaround_s,high_prio_avg_turnaround_s,max_task_peak_alloc_mb,gpu_used_before_mb,gpu_used_peak_mb,gpu_delta_peak_mb,executor,policy,slots,device_kind,torch_threads_per_worker,process_peak_alloc_mb,process_peak_reserved_mb,repeat,quick,workload,startup_s,worker_init_s_avg,workers_idle_delta_mb,context_mb_per_worker,sum_worker_peak_reserved_mb
+sequential-fcfs-1,2026-11-25 16:55:11,5,0,21.841,21.806,11.138,15.499,16.55,883.1,890.6,2552.6,1662.0,sequential,fcfs,1,cuda,6,489.3,626.0,1,False,gpu,,,,,
+sequential-priority-1,2026-11-25 16:55:32,5,0,21.194,21.16,6.599,10.831,3.332,875.6,904.6,2568.6,1664.0,sequential,priority,1,cuda,6,544.7,966.0,1,False,gpu,,,,,
+sequential-sjf-1,2026-11-25 16:55:54,5,0,21.481,21.447,5.413,9.703,3.44,865.3,904.6,2560.6,1656.0,sequential,sjf,1,cuda,6,882.5,1656.0,1,False,gpu,,,,,
+thread-fcfs-5,2026-11-25 16:56:13,5,0,19.364,75.87,0.004,15.178,14.827,0,904.6,3824.6,2920.0,thread,fcfs,5,cuda,6,1988.1,2862.0,1,False,gpu,,,,,
+thread-priority-5,2026-11-25 16:56:32,5,0,18.966,73.89,0.003,14.781,13.362,0,962.6,3828.6,2866.0,thread,priority,5,cuda,6,1918.3,2862.0,1,False,gpu,,,,,
+thread-priority-2,2026-11-25 16:56:52,5,0,19.516,35.603,4.588,11.708,8.18,0,966.6,3412.6,2446.0,thread,priority,2,cuda,6,1428.2,2444.0,1,False,gpu,,,,,
+process-priority-2,2026-11-25 16:57:19,5,0,21.22,37.507,3.579,11.08,4.824,876.5,968.6,3407.6,2439.0,process,priority,2,cuda,3,,,1,False,gpu,4.856,0.698,209.0,104.5,2638.0
+process-priority-3,2026-11-25 16:57:46,5,0,21.166,51.273,2.798,13.052,8.966,876.5,968.6,3497.3,2528.7,process,priority,3,cuda,2,,,1,False,gpu,5.209,0.803,313.5,104.5,2668.0
+sequential-fcfs-1,2026-11-25 16:58:26,5,0,39.738,39.728,22.128,30.074,31.602,0,953.8,953.8,0.0,sequential,fcfs,1,cpu,6,,,1,False,cpu,,,,,
+thread-fcfs-3,2026-11-25 16:59:01,5,0,34.956,75.436,4.189,19.276,10.469,0,953.8,953.8,0.0,thread,fcfs,3,cpu,2,,,1,False,cpu,,,,,
+process-fcfs-3,2026-11-25 16:59:41,5,0,34.855,73.423,4.188,18.873,10.466,0,953.8,953.8,0.0,process,fcfs,3,cpu,2,,,1,False,cpu,4.398,0.097,0.0,0.0,
+process-fcfs-6,2026-11-25 17:00:37,5,0,49.072,103.67,0.002,20.736,7.599,0,953.8,953.8,0.0,process,fcfs,6,cpu,1,,,1,False,cpu,5.589,0.168,0.0,0.0,

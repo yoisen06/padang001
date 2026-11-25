@@ -70,3 +70,6 @@ Executors: `sequential`, `thread` (concurrent, one process / one CUDA context), 
 | `src/draw_diagram.py` | block diagram -> `report/block_diagram.png` |
 | `src/build_docx.py` | builds `report/report.docx` from `report/report.md` |
 | `PLAN.md` | project decisions, rubric mapping, Windows pitfalls |
+| `PROGRESS.md` | work log per session: what was built, bugs fixed, intermediate findings |
+| `results/final/` | measurements used in the report |
+| `results/dev/` | early full-size trial run (session 2 code, 1 repeat); not used in the report |
