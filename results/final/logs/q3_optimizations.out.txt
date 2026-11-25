@@ -1,0 +1,276 @@
+﻿17:32:18 [MainProcess/MainThread] system: {'python': '3.13.7', 'torch': '2.11.0+cu128', 'cuda_runtime': '12.8', 'os': 'Windows 11', 'cpu': 'Intel64 Family 6 Model 141 Stepping 1, GenuineIntel', 'logical_cpus': 12, 'gpu': 'NVIDIA GeForce RTX 3050 Laptop GPU', 'gpu_total_mb': 4096}
+17:32:25 [MainProcess/MainThread] warmup: 6.98s
+17:32:25 [MainProcess/MainThread] === [1/21] repeat 1: batch_size
+17:32:51 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=8', 'status': 'ok', 'duration_s': 7.869, 'peak_alloc_mb': 374.7, 'peak_reserved_mb': 436.0, 'throughput_img_s': 206.6, 'accuracy': 0.8556, 'error': '', 'repeat': 1, 'quick': False}
+17:32:51 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=16', 'status': 'ok', 'duration_s': 6.604, 'peak_alloc_mb': 529.3, 'peak_reserved_mb': 668.0, 'throughput_img_s': 246.2, 'accuracy': 0.8389, 'error': '', 'repeat': 1, 'quick': False}
+17:32:51 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=32', 'status': 'ok', 'duration_s': 6.111, 'peak_alloc_mb': 867.1, 'peak_reserved_mb': 1264.0, 'throughput_img_s': 266.1, 'accuracy': 0.8889, 'error': '', 'repeat': 1, 'quick': False}
+17:32:51 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=64', 'status': 'ok', 'duration_s': 5.785, 'peak_alloc_mb': 1554.6, 'peak_reserved_mb': 2614.0, 'throughput_img_s': 281.1, 'accuracy': 0.9111, 'error': '', 'repeat': 1, 'quick': False}
+17:32:51 [MainProcess/MainThread]   device-wide GPU peak during 'batch_size': 3369.4 MB (before 773.4 MB)
+17:32:51 [MainProcess/MainThread] === [2/21] repeat 1: precision
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'resnet18, fp32', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 6.104, 'peak_alloc_mb': 867.1, 'peak_reserved_mb': 1264.0, 'throughput_img_s': 266.4, 'accuracy': 0.9111, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'resnet18, fp32', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 2.017, 'peak_alloc_mb': 471.9, 'peak_reserved_mb': 634.0, 'throughput_img_s': 892.6, 'accuracy': 0.9167, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'resnet18, amp_fp16', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 3.843, 'peak_alloc_mb': 591.1, 'peak_reserved_mb': 740.0, 'throughput_img_s': 423.1, 'accuracy': 0.9, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'resnet18, amp_fp16', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 1.372, 'peak_alloc_mb': 318.8, 'peak_reserved_mb': 464.0, 'throughput_img_s': 1311.8, 'accuracy': 0.9167, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'mobilenet_v3_small, fp32', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 2.472, 'peak_alloc_mb': 527.1, 'peak_reserved_mb': 646.0, 'throughput_img_s': 657.9, 'accuracy': 0.5056, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'mobilenet_v3_small, fp32', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 0.779, 'peak_alloc_mb': 166.9, 'peak_reserved_mb': 376.0, 'throughput_img_s': 2310.7, 'accuracy': 0.8389, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'mobilenet_v3_small, amp_fp16', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 15.936, 'peak_alloc_mb': 298.4, 'peak_reserved_mb': 378.0, 'throughput_img_s': 102.0, 'accuracy': 0.5722, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'mobilenet_v3_small, amp_fp16', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 4.286, 'peak_alloc_mb': 116.2, 'peak_reserved_mb': 164.0, 'throughput_img_s': 420.0, 'accuracy': 0.8389, 'error': '', 'repeat': 1, 'quick': False}
+17:33:28 [MainProcess/MainThread]   device-wide GPU peak during 'precision': 2019.4 MB (before 777.4 MB)
+17:33:28 [MainProcess/MainThread] === [3/21] repeat 1: grad_mode
+17:33:29 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'autograd (no guard)', 'duration_s': 0.121, 'peak_alloc_mb': 2062.6, 'peak_reserved_mb': 2214.0, 'images': 96, 'requires_grad': True, 'repeat': 1, 'quick': False}
+17:33:29 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'no_grad', 'duration_s': 0.106, 'peak_alloc_mb': 224.1, 'peak_reserved_mb': 322.0, 'images': 96, 'requires_grad': False, 'repeat': 1, 'quick': False}
+17:33:29 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'inference_mode', 'duration_s': 0.105, 'peak_alloc_mb': 224.1, 'peak_reserved_mb': 322.0, 'images': 96, 'requires_grad': False, 'repeat': 1, 'quick': False}
+17:33:29 [MainProcess/MainThread]   device-wide GPU peak during 'grad_mode': 2269.4 MB (before 779.4 MB)
+17:33:29 [MainProcess/MainThread] === [4/21] repeat 1: allocator
+17:33:30 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'caching allocator (reuse)', 'duration_s': 0.0388, 'per_alloc_us': 193.9, 'allocations': 200, 'cudaMalloc_calls': 1, 'repeat': 1, 'quick': False}
+17:33:30 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'empty_cache after each free', 'duration_s': 0.2989, 'per_alloc_us': 1494.4, 'allocations': 200, 'cudaMalloc_calls': 200, 'repeat': 1, 'quick': False}
+17:33:30 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'after task, cache kept', 'allocated_after_mb': 17.2, 'reserved_after_mb': 1256.0, 'inactive_split_mb': 16.8, 'repeat': 1, 'quick': False}
+17:33:30 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'after release_gpu_memory()', 'allocated_after_mb': 0.0, 'reserved_after_mb': 0.0, 'repeat': 1, 'quick': False}
+17:33:30 [MainProcess/MainThread]   device-wide GPU peak during 'allocator': 2013.4 MB (before 843.4 MB)
+17:33:30 [MainProcess/MainThread] === [5/21] repeat 1: result_cache
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-8', 'capacity': 8, 'policy': 'FIFO', 'hit_ratio': 0.258, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-8', 'capacity': 8, 'policy': 'LRU', 'hit_ratio': 0.302, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-8', 'capacity': 8, 'policy': 'OPT', 'hit_ratio': 0.519, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-16', 'capacity': 16, 'policy': 'FIFO', 'hit_ratio': 0.378, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-16', 'capacity': 16, 'policy': 'LRU', 'hit_ratio': 0.4315, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-16', 'capacity': 16, 'policy': 'OPT', 'hit_ratio': 0.636, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-32', 'capacity': 32, 'policy': 'FIFO', 'hit_ratio': 0.5115, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-32', 'capacity': 32, 'policy': 'LRU', 'hit_ratio': 0.5705, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-32', 'capacity': 32, 'policy': 'OPT', 'hit_ratio': 0.7475, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-64', 'capacity': 64, 'policy': 'FIFO', 'hit_ratio': 0.6815, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-64', 'capacity': 64, 'policy': 'LRU', 'hit_ratio': 0.724, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-64', 'capacity': 64, 'policy': 'OPT', 'hit_ratio': 0.851, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-128', 'capacity': 128, 'policy': 'FIFO', 'hit_ratio': 0.859, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-128', 'capacity': 128, 'policy': 'LRU', 'hit_ratio': 0.876, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-128', 'capacity': 128, 'policy': 'OPT', 'hit_ratio': 0.909, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'no cache', 'duration_s': 11.821, 'requests': 2000, 'gpu_inferences': 2000, 'hit_ratio': 0.0, 'avg_latency_ms': 5.91, 'wrong_answers': 0, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'FIFO-32', 'duration_s': 5.817, 'requests': 2000, 'gpu_inferences': 977, 'hit_ratio': 0.5115, 'avg_latency_ms': 2.908, 'wrong_answers': 0, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'LRU-32', 'duration_s': 5.101, 'requests': 2000, 'gpu_inferences': 859, 'hit_ratio': 0.5705, 'avg_latency_ms': 2.551, 'wrong_answers': 0, 'repeat': 1, 'quick': False}
+17:33:54 [MainProcess/MainThread]   device-wide GPU peak during 'result_cache': 787.4 MB (before 757.4 MB)
+17:33:54 [MainProcess/MainThread] === [6/21] repeat 1: feature_cache
+17:34:09 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'full fine-tune, 3 ep', 'status': 'ok', 'duration_s': 8.97, 'peak_alloc_mb': 875.9, 'peak_reserved_mb': 1272.0, 'throughput_img_s': 271.9, 'accuracy': 0.8833, 'error': '', 'repeat': 1, 'quick': False}
+17:34:09 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, recompute every epoch, 3 ep', 'duration_s': 2.92, 'peak_alloc_mb': 490.1, 'peak_reserved_mb': 768.0, 'backbone_passes': 3, 'accuracy': 0.8833, 'repeat': 1, 'quick': False}
+17:34:09 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, cached features, 3 ep', 'duration_s': 1.222, 'peak_alloc_mb': 490.8, 'peak_reserved_mb': 768.0, 'backbone_passes': 1, 'cached_feature_mb': 1.6, 'accuracy': 0.8667, 'repeat': 1, 'quick': False}
+17:34:09 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, cached features, 30 ep', 'duration_s': 1.797, 'peak_alloc_mb': 490.8, 'peak_reserved_mb': 768.0, 'backbone_passes': 1, 'cached_feature_mb': 1.6, 'accuracy': 0.9, 'repeat': 1, 'quick': False}
+17:34:09 [MainProcess/MainThread]   device-wide GPU peak during 'feature_cache': 2029.4 MB (before 787.4 MB)
+17:34:09 [MainProcess/MainThread] === [7/21] repeat 1: concurrent_amp
+17:34:09 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:34:09 [MainProcess/worker-0] start infer_batch_resnet18
+17:34:09 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:34:09 [MainProcess/worker-2] start infer_offline_resnet18
+17:34:09 [MainProcess/worker-3] start train_resnet18
+17:34:09 [MainProcess/worker-4] start train_mobilenet
+17:34:16 [MainProcess/worker-0] done  infer_batch_resnet18 ok 6.723s
+17:34:19 [MainProcess/worker-2] done  infer_offline_resnet18 ok 10.075s
+17:34:27 [MainProcess/worker-3] done  train_resnet18 ok 17.59s
+17:34:27 [MainProcess/worker-4] done  train_mobilenet ok 18.054s
+17:34:28 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 18.655s
+17:34:28 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:34:28 [MainProcess/worker-0] start infer_batch_resnet18
+17:34:28 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:34:28 [MainProcess/worker-2] start infer_offline_resnet18
+17:34:28 [MainProcess/worker-3] start train_resnet18
+17:34:28 [MainProcess/worker-4] start train_mobilenet
+17:34:32 [MainProcess/worker-0] done  infer_batch_resnet18 ok 4.022s
+17:34:34 [MainProcess/worker-2] done  infer_offline_resnet18 ok 5.82s
+17:34:38 [MainProcess/worker-3] done  train_resnet18 ok 10.227s
+17:34:38 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 10.369s
+17:34:42 [MainProcess/worker-4] done  train_mobilenet ok 14.542s
+17:34:42 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:34:42 [MainProcess/worker-0] start infer_batch_resnet18
+17:34:42 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:34:42 [MainProcess/worker-2] start infer_offline_resnet18
+17:34:42 [MainProcess/worker-3] start train_resnet18
+17:34:42 [MainProcess/worker-4] start train_mobilenet
+17:34:48 [MainProcess/worker-0] done  infer_batch_resnet18 ok 5.083s
+17:34:50 [MainProcess/worker-2] done  infer_offline_resnet18 ok 7.117s
+17:34:54 [MainProcess/worker-4] done  train_mobilenet ok 11.36s
+17:34:54 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 11.987s
+17:34:55 [MainProcess/worker-3] done  train_resnet18 ok 12.564s
+17:34:55 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, fp32', 'duration_s': 18.661, 'peak_alloc_mb': 1842.3, 'peak_reserved_mb': 2862.0, 'gpu_delta_peak_mb': 2924.0, 'high_prio_avg_turnaround_s': 12.693, 'failed': 0, 'repeat': 1, 'quick': False}
+17:34:55 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, amp_all', 'duration_s': 14.552, 'peak_alloc_mb': 1153.4, 'peak_reserved_mb': 1614.0, 'gpu_delta_peak_mb': 1618.0, 'high_prio_avg_turnaround_s': 7.197, 'failed': 0, 'repeat': 1, 'quick': False}
+17:34:55 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, amp_selective', 'duration_s': 12.578, 'peak_alloc_mb': 1414.6, 'peak_reserved_mb': 2088.0, 'gpu_delta_peak_mb': 2088.0, 'high_prio_avg_turnaround_s': 8.536, 'failed': 0, 'repeat': 1, 'quick': False}
+17:34:55 [MainProcess/MainThread]   device-wide GPU peak during 'concurrent_amp': 3683.4 MB (before 759.4 MB)
+17:34:55 [MainProcess/MainThread] === [8/21] repeat 2: batch_size
+17:35:22 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=8', 'status': 'ok', 'duration_s': 7.724, 'peak_alloc_mb': 374.7, 'peak_reserved_mb': 436.0, 'throughput_img_s': 210.5, 'accuracy': 0.8611, 'error': '', 'repeat': 2, 'quick': False}
+17:35:22 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=16', 'status': 'ok', 'duration_s': 6.682, 'peak_alloc_mb': 529.3, 'peak_reserved_mb': 668.0, 'throughput_img_s': 243.3, 'accuracy': 0.8444, 'error': '', 'repeat': 2, 'quick': False}
+17:35:22 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=32', 'status': 'ok', 'duration_s': 6.239, 'peak_alloc_mb': 867.1, 'peak_reserved_mb': 1264.0, 'throughput_img_s': 260.6, 'accuracy': 0.8889, 'error': '', 'repeat': 2, 'quick': False}
+17:35:22 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=64', 'status': 'ok', 'duration_s': 5.95, 'peak_alloc_mb': 1556.1, 'peak_reserved_mb': 2614.0, 'throughput_img_s': 273.3, 'accuracy': 0.8944, 'error': '', 'repeat': 2, 'quick': False}
+17:35:22 [MainProcess/MainThread]   device-wide GPU peak during 'batch_size': 3514.7 MB (before 825.4 MB)
+17:35:22 [MainProcess/MainThread] === [9/21] repeat 2: precision
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'resnet18, fp32', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 6.282, 'peak_alloc_mb': 867.1, 'peak_reserved_mb': 1264.0, 'throughput_img_s': 258.9, 'accuracy': 0.9056, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'resnet18, fp32', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 2.03, 'peak_alloc_mb': 471.9, 'peak_reserved_mb': 634.0, 'throughput_img_s': 886.5, 'accuracy': 0.9167, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'resnet18, amp_fp16', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 3.793, 'peak_alloc_mb': 591.1, 'peak_reserved_mb': 740.0, 'throughput_img_s': 428.7, 'accuracy': 0.8167, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'resnet18, amp_fp16', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 1.348, 'peak_alloc_mb': 318.8, 'peak_reserved_mb': 464.0, 'throughput_img_s': 1335.6, 'accuracy': 0.9167, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'mobilenet_v3_small, fp32', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 2.216, 'peak_alloc_mb': 527.1, 'peak_reserved_mb': 646.0, 'throughput_img_s': 733.8, 'accuracy': 0.5056, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'mobilenet_v3_small, fp32', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 0.719, 'peak_alloc_mb': 166.9, 'peak_reserved_mb': 376.0, 'throughput_img_s': 2504.3, 'accuracy': 0.8389, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'mobilenet_v3_small, amp_fp16', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 2.143, 'peak_alloc_mb': 298.4, 'peak_reserved_mb': 378.0, 'throughput_img_s': 758.8, 'accuracy': 0.5611, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'mobilenet_v3_small, amp_fp16', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 0.546, 'peak_alloc_mb': 116.2, 'peak_reserved_mb': 164.0, 'throughput_img_s': 3295.7, 'accuracy': 0.8389, 'error': '', 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   device-wide GPU peak during 'precision': 2132.0 MB (before 890.0 MB)
+17:35:41 [MainProcess/MainThread] === [10/21] repeat 2: grad_mode
+17:35:41 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'autograd (no guard)', 'duration_s': 0.122, 'peak_alloc_mb': 2062.6, 'peak_reserved_mb': 2214.0, 'images': 96, 'requires_grad': True, 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'no_grad', 'duration_s': 0.106, 'peak_alloc_mb': 224.1, 'peak_reserved_mb': 322.0, 'images': 96, 'requires_grad': False, 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'inference_mode', 'duration_s': 0.106, 'peak_alloc_mb': 224.1, 'peak_reserved_mb': 322.0, 'images': 96, 'requires_grad': False, 'repeat': 2, 'quick': False}
+17:35:41 [MainProcess/MainThread]   device-wide GPU peak during 'grad_mode': 3080.3 MB (before 888.3 MB)
+17:35:41 [MainProcess/MainThread] === [11/21] repeat 2: allocator
+17:35:43 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'caching allocator (reuse)', 'duration_s': 0.0387, 'per_alloc_us': 193.4, 'allocations': 200, 'cudaMalloc_calls': 1, 'repeat': 2, 'quick': False}
+17:35:43 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'empty_cache after each free', 'duration_s': 0.3014, 'per_alloc_us': 1507.1, 'allocations': 200, 'cudaMalloc_calls': 200, 'repeat': 2, 'quick': False}
+17:35:43 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'after task, cache kept', 'allocated_after_mb': 17.2, 'reserved_after_mb': 1256.0, 'inactive_split_mb': 16.8, 'repeat': 2, 'quick': False}
+17:35:43 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'after release_gpu_memory()', 'allocated_after_mb': 0.0, 'reserved_after_mb': 0.0, 'repeat': 2, 'quick': False}
+17:35:43 [MainProcess/MainThread]   device-wide GPU peak during 'allocator': 2122.3 MB (before 952.3 MB)
+17:35:43 [MainProcess/MainThread] === [12/21] repeat 2: result_cache
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-8', 'capacity': 8, 'policy': 'FIFO', 'hit_ratio': 0.258, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-8', 'capacity': 8, 'policy': 'LRU', 'hit_ratio': 0.302, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-8', 'capacity': 8, 'policy': 'OPT', 'hit_ratio': 0.519, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-16', 'capacity': 16, 'policy': 'FIFO', 'hit_ratio': 0.378, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-16', 'capacity': 16, 'policy': 'LRU', 'hit_ratio': 0.4315, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-16', 'capacity': 16, 'policy': 'OPT', 'hit_ratio': 0.636, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-32', 'capacity': 32, 'policy': 'FIFO', 'hit_ratio': 0.5115, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-32', 'capacity': 32, 'policy': 'LRU', 'hit_ratio': 0.5705, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-32', 'capacity': 32, 'policy': 'OPT', 'hit_ratio': 0.7475, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-64', 'capacity': 64, 'policy': 'FIFO', 'hit_ratio': 0.6815, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-64', 'capacity': 64, 'policy': 'LRU', 'hit_ratio': 0.724, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-64', 'capacity': 64, 'policy': 'OPT', 'hit_ratio': 0.851, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-128', 'capacity': 128, 'policy': 'FIFO', 'hit_ratio': 0.859, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-128', 'capacity': 128, 'policy': 'LRU', 'hit_ratio': 0.876, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-128', 'capacity': 128, 'policy': 'OPT', 'hit_ratio': 0.909, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'no cache', 'duration_s': 12.898, 'requests': 2000, 'gpu_inferences': 2000, 'hit_ratio': 0.0, 'avg_latency_ms': 6.449, 'wrong_answers': 0, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'FIFO-32', 'duration_s': 6.189, 'requests': 2000, 'gpu_inferences': 977, 'hit_ratio': 0.5115, 'avg_latency_ms': 3.094, 'wrong_answers': 0, 'repeat': 2, 'quick': False}
+17:36:08 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'LRU-32', 'duration_s': 5.218, 'requests': 2000, 'gpu_inferences': 859, 'hit_ratio': 0.5705, 'avg_latency_ms': 2.609, 'wrong_answers': 0, 'repeat': 2, 'quick': False}
+17:36:09 [MainProcess/MainThread]   device-wide GPU peak during 'result_cache': 896.3 MB (before 866.3 MB)
+17:36:09 [MainProcess/MainThread] === [13/21] repeat 2: feature_cache
+17:36:24 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'full fine-tune, 3 ep', 'status': 'ok', 'duration_s': 9.114, 'peak_alloc_mb': 875.9, 'peak_reserved_mb': 1272.0, 'throughput_img_s': 267.6, 'accuracy': 0.8889, 'error': '', 'repeat': 2, 'quick': False}
+17:36:24 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, recompute every epoch, 3 ep', 'duration_s': 2.889, 'peak_alloc_mb': 490.1, 'peak_reserved_mb': 768.0, 'backbone_passes': 3, 'accuracy': 0.8833, 'repeat': 2, 'quick': False}
+17:36:24 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, cached features, 3 ep', 'duration_s': 1.233, 'peak_alloc_mb': 490.8, 'peak_reserved_mb': 768.0, 'backbone_passes': 1, 'cached_feature_mb': 1.6, 'accuracy': 0.8667, 'repeat': 2, 'quick': False}
+17:36:24 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, cached features, 30 ep', 'duration_s': 1.878, 'peak_alloc_mb': 490.8, 'peak_reserved_mb': 768.0, 'backbone_passes': 1, 'cached_feature_mb': 1.6, 'accuracy': 0.9, 'repeat': 2, 'quick': False}
+17:36:24 [MainProcess/MainThread]   device-wide GPU peak during 'feature_cache': 2138.3 MB (before 896.3 MB)
+17:36:24 [MainProcess/MainThread] === [14/21] repeat 2: concurrent_amp
+17:36:24 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:36:24 [MainProcess/worker-0] start infer_batch_resnet18
+17:36:24 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:36:24 [MainProcess/worker-2] start infer_offline_resnet18
+17:36:24 [MainProcess/worker-3] start train_resnet18
+17:36:24 [MainProcess/worker-4] start train_mobilenet
+17:36:32 [MainProcess/worker-0] done  infer_batch_resnet18 ok 7.924s
+17:36:34 [MainProcess/worker-2] done  infer_offline_resnet18 ok 9.828s
+17:36:41 [MainProcess/worker-3] done  train_resnet18 ok 17.176s
+17:36:42 [MainProcess/worker-4] done  train_mobilenet ok 17.924s
+17:36:42 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 18.21s
+17:36:42 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:36:42 [MainProcess/worker-0] start infer_batch_resnet18
+17:36:42 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:36:42 [MainProcess/worker-2] start infer_offline_resnet18
+17:36:42 [MainProcess/worker-3] start train_resnet18
+17:36:42 [MainProcess/worker-4] start train_mobilenet
+17:36:45 [MainProcess/worker-0] done  infer_batch_resnet18 ok 3.215s
+17:36:47 [MainProcess/worker-2] done  infer_offline_resnet18 ok 5.441s
+17:36:52 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 9.702s
+17:36:52 [MainProcess/worker-3] done  train_resnet18 ok 9.926s
+17:36:56 [MainProcess/worker-4] done  train_mobilenet ok 14.09s
+17:36:56 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:36:56 [MainProcess/worker-0] start infer_batch_resnet18
+17:36:56 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:36:56 [MainProcess/worker-2] start infer_offline_resnet18
+17:36:56 [MainProcess/worker-3] start train_resnet18
+17:36:56 [MainProcess/worker-4] start train_mobilenet
+17:37:01 [MainProcess/worker-0] done  infer_batch_resnet18 ok 4.904s
+17:37:03 [MainProcess/worker-2] done  infer_offline_resnet18 ok 6.774s
+17:37:07 [MainProcess/worker-4] done  train_mobilenet ok 11.275s
+17:37:08 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 11.817s
+17:37:08 [MainProcess/worker-3] done  train_resnet18 ok 12.38s
+17:37:08 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, fp32', 'duration_s': 18.214, 'peak_alloc_mb': 1835.2, 'peak_reserved_mb': 2862.0, 'gpu_delta_peak_mb': 2862.0, 'high_prio_avg_turnaround_s': 13.068, 'failed': 0, 'repeat': 2, 'quick': False}
+17:37:08 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, amp_all', 'duration_s': 14.1, 'peak_alloc_mb': 1177.3, 'peak_reserved_mb': 1600.0, 'gpu_delta_peak_mb': 1604.0, 'high_prio_avg_turnaround_s': 6.46, 'failed': 0, 'repeat': 2, 'quick': False}
+17:37:08 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, amp_selective', 'duration_s': 12.393, 'peak_alloc_mb': 1472.7, 'peak_reserved_mb': 1976.0, 'gpu_delta_peak_mb': 1976.0, 'high_prio_avg_turnaround_s': 8.361, 'failed': 0, 'repeat': 2, 'quick': False}
+17:37:08 [MainProcess/MainThread]   device-wide GPU peak during 'concurrent_amp': 3728.3 MB (before 866.3 MB)
+17:37:08 [MainProcess/MainThread] === [15/21] repeat 3: batch_size
+17:37:35 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=8', 'status': 'ok', 'duration_s': 7.741, 'peak_alloc_mb': 374.7, 'peak_reserved_mb': 436.0, 'throughput_img_s': 210.0, 'accuracy': 0.8611, 'error': '', 'repeat': 3, 'quick': False}
+17:37:35 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=16', 'status': 'ok', 'duration_s': 6.695, 'peak_alloc_mb': 529.3, 'peak_reserved_mb': 668.0, 'throughput_img_s': 242.9, 'accuracy': 0.8444, 'error': '', 'repeat': 3, 'quick': False}
+17:37:35 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=32', 'status': 'ok', 'duration_s': 6.172, 'peak_alloc_mb': 867.1, 'peak_reserved_mb': 1264.0, 'throughput_img_s': 263.4, 'accuracy': 0.8833, 'error': '', 'repeat': 3, 'quick': False}
+17:37:35 [MainProcess/MainThread]   {'experiment': 'batch_size', 'variant': 'batch=64', 'status': 'ok', 'duration_s': 5.852, 'peak_alloc_mb': 1555.0, 'peak_reserved_mb': 2614.0, 'throughput_img_s': 277.8, 'accuracy': 0.8889, 'error': '', 'repeat': 3, 'quick': False}
+17:37:35 [MainProcess/MainThread]   device-wide GPU peak during 'batch_size': 3484.3 MB (before 870.3 MB)
+17:37:35 [MainProcess/MainThread] === [16/21] repeat 3: precision
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'resnet18, fp32', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 6.175, 'peak_alloc_mb': 867.1, 'peak_reserved_mb': 1264.0, 'throughput_img_s': 263.3, 'accuracy': 0.9222, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'resnet18, fp32', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 2.044, 'peak_alloc_mb': 471.9, 'peak_reserved_mb': 634.0, 'throughput_img_s': 880.5, 'accuracy': 0.9167, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'resnet18, amp_fp16', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 3.789, 'peak_alloc_mb': 591.1, 'peak_reserved_mb': 740.0, 'throughput_img_s': 429.1, 'accuracy': 0.8167, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'resnet18, amp_fp16', 'arch': 'resnet18', 'status': 'ok', 'duration_s': 1.373, 'peak_alloc_mb': 318.8, 'peak_reserved_mb': 464.0, 'throughput_img_s': 1310.8, 'accuracy': 0.9167, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'mobilenet_v3_small, fp32', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 2.204, 'peak_alloc_mb': 527.1, 'peak_reserved_mb': 646.0, 'throughput_img_s': 737.6, 'accuracy': 0.5056, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'mobilenet_v3_small, fp32', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 0.718, 'peak_alloc_mb': 166.9, 'peak_reserved_mb': 376.0, 'throughput_img_s': 2505.8, 'accuracy': 0.8389, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_train', 'variant': 'mobilenet_v3_small, amp_fp16', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 2.076, 'peak_alloc_mb': 298.4, 'peak_reserved_mb': 378.0, 'throughput_img_s': 783.4, 'accuracy': 0.55, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   {'experiment': 'precision_infer', 'variant': 'mobilenet_v3_small, amp_fp16', 'arch': 'mobilenet_v3_small', 'status': 'ok', 'duration_s': 0.533, 'peak_alloc_mb': 116.2, 'peak_reserved_mb': 164.0, 'throughput_img_s': 3377.2, 'accuracy': 0.8389, 'error': '', 'repeat': 3, 'quick': False}
+17:37:54 [MainProcess/MainThread]   device-wide GPU peak during 'precision': 2134.3 MB (before 892.3 MB)
+17:37:54 [MainProcess/MainThread] === [17/21] repeat 3: grad_mode
+17:37:55 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'autograd (no guard)', 'duration_s': 0.126, 'peak_alloc_mb': 2062.6, 'peak_reserved_mb': 2214.0, 'images': 96, 'requires_grad': True, 'repeat': 3, 'quick': False}
+17:37:55 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'no_grad', 'duration_s': 0.106, 'peak_alloc_mb': 224.1, 'peak_reserved_mb': 322.0, 'images': 96, 'requires_grad': False, 'repeat': 3, 'quick': False}
+17:37:55 [MainProcess/MainThread]   {'experiment': 'grad_mode', 'variant': 'inference_mode', 'duration_s': 0.106, 'peak_alloc_mb': 224.1, 'peak_reserved_mb': 322.0, 'images': 96, 'requires_grad': False, 'repeat': 3, 'quick': False}
+17:37:55 [MainProcess/MainThread]   device-wide GPU peak during 'grad_mode': 3084.3 MB (before 892.3 MB)
+17:37:55 [MainProcess/MainThread] === [18/21] repeat 3: allocator
+17:37:56 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'caching allocator (reuse)', 'duration_s': 0.0388, 'per_alloc_us': 194.0, 'allocations': 200, 'cudaMalloc_calls': 1, 'repeat': 3, 'quick': False}
+17:37:56 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'empty_cache after each free', 'duration_s': 0.3018, 'per_alloc_us': 1508.9, 'allocations': 200, 'cudaMalloc_calls': 200, 'repeat': 3, 'quick': False}
+17:37:56 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'after task, cache kept', 'allocated_after_mb': 17.2, 'reserved_after_mb': 1256.0, 'inactive_split_mb': 16.8, 'repeat': 3, 'quick': False}
+17:37:56 [MainProcess/MainThread]   {'experiment': 'allocator', 'variant': 'after release_gpu_memory()', 'allocated_after_mb': 0.0, 'reserved_after_mb': 0.0, 'repeat': 3, 'quick': False}
+17:37:56 [MainProcess/MainThread]   device-wide GPU peak during 'allocator': 2126.3 MB (before 956.3 MB)
+17:37:56 [MainProcess/MainThread] === [19/21] repeat 3: result_cache
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-8', 'capacity': 8, 'policy': 'FIFO', 'hit_ratio': 0.258, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-8', 'capacity': 8, 'policy': 'LRU', 'hit_ratio': 0.302, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-8', 'capacity': 8, 'policy': 'OPT', 'hit_ratio': 0.519, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-16', 'capacity': 16, 'policy': 'FIFO', 'hit_ratio': 0.378, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-16', 'capacity': 16, 'policy': 'LRU', 'hit_ratio': 0.4315, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-16', 'capacity': 16, 'policy': 'OPT', 'hit_ratio': 0.636, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-32', 'capacity': 32, 'policy': 'FIFO', 'hit_ratio': 0.5115, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-32', 'capacity': 32, 'policy': 'LRU', 'hit_ratio': 0.5705, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-32', 'capacity': 32, 'policy': 'OPT', 'hit_ratio': 0.7475, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-64', 'capacity': 64, 'policy': 'FIFO', 'hit_ratio': 0.6815, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-64', 'capacity': 64, 'policy': 'LRU', 'hit_ratio': 0.724, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-64', 'capacity': 64, 'policy': 'OPT', 'hit_ratio': 0.851, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'FIFO-128', 'capacity': 128, 'policy': 'FIFO', 'hit_ratio': 0.859, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'LRU-128', 'capacity': 128, 'policy': 'LRU', 'hit_ratio': 0.876, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'cache_policy_sim', 'variant': 'OPT-128', 'capacity': 128, 'policy': 'OPT', 'hit_ratio': 0.909, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'no cache', 'duration_s': 12.788, 'requests': 2000, 'gpu_inferences': 2000, 'hit_ratio': 0.0, 'avg_latency_ms': 6.394, 'wrong_answers': 0, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'FIFO-32', 'duration_s': 6.026, 'requests': 2000, 'gpu_inferences': 977, 'hit_ratio': 0.5115, 'avg_latency_ms': 3.013, 'wrong_answers': 0, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   {'experiment': 'result_cache', 'variant': 'LRU-32', 'duration_s': 5.382, 'requests': 2000, 'gpu_inferences': 859, 'hit_ratio': 0.5705, 'avg_latency_ms': 2.691, 'wrong_answers': 0, 'repeat': 3, 'quick': False}
+17:38:22 [MainProcess/MainThread]   device-wide GPU peak during 'result_cache': 900.3 MB (before 870.3 MB)
+17:38:22 [MainProcess/MainThread] === [20/21] repeat 3: feature_cache
+17:38:37 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'full fine-tune, 3 ep', 'status': 'ok', 'duration_s': 9.108, 'peak_alloc_mb': 875.9, 'peak_reserved_mb': 1272.0, 'throughput_img_s': 267.8, 'accuracy': 0.8833, 'error': '', 'repeat': 3, 'quick': False}
+17:38:37 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, recompute every epoch, 3 ep', 'duration_s': 2.885, 'peak_alloc_mb': 490.1, 'peak_reserved_mb': 768.0, 'backbone_passes': 3, 'accuracy': 0.8833, 'repeat': 3, 'quick': False}
+17:38:37 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, cached features, 3 ep', 'duration_s': 1.237, 'peak_alloc_mb': 490.8, 'peak_reserved_mb': 768.0, 'backbone_passes': 1, 'cached_feature_mb': 1.6, 'accuracy': 0.8667, 'repeat': 3, 'quick': False}
+17:38:37 [MainProcess/MainThread]   {'experiment': 'feature_cache', 'variant': 'frozen, cached features, 30 ep', 'duration_s': 1.877, 'peak_alloc_mb': 490.8, 'peak_reserved_mb': 768.0, 'backbone_passes': 1, 'cached_feature_mb': 1.6, 'accuracy': 0.9, 'repeat': 3, 'quick': False}
+17:38:37 [MainProcess/MainThread]   device-wide GPU peak during 'feature_cache': 2142.3 MB (before 900.3 MB)
+17:38:37 [MainProcess/MainThread] === [21/21] repeat 3: concurrent_amp
+17:38:37 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:38:37 [MainProcess/worker-0] start infer_batch_resnet18
+17:38:37 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:38:37 [MainProcess/worker-2] start infer_offline_resnet18
+17:38:37 [MainProcess/worker-3] start train_resnet18
+17:38:37 [MainProcess/worker-4] start train_mobilenet
+17:38:44 [MainProcess/worker-0] done  infer_batch_resnet18 ok 6.493s
+17:38:47 [MainProcess/worker-2] done  infer_offline_resnet18 ok 10.481s
+17:38:54 [MainProcess/worker-3] done  train_resnet18 ok 17.142s
+17:38:55 [MainProcess/worker-4] done  train_mobilenet ok 17.859s
+17:38:56 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 18.73s
+17:38:56 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:38:56 [MainProcess/worker-0] start infer_batch_resnet18
+17:38:56 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:38:56 [MainProcess/worker-2] start infer_offline_resnet18
+17:38:56 [MainProcess/worker-3] start train_resnet18
+17:38:56 [MainProcess/worker-4] start train_mobilenet
+17:38:59 [MainProcess/worker-0] done  infer_batch_resnet18 ok 3.713s
+17:39:01 [MainProcess/worker-2] done  infer_offline_resnet18 ok 5.299s
+17:39:06 [MainProcess/worker-3] done  train_resnet18 ok 9.886s
+17:39:08 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 11.926s
+17:39:10 [MainProcess/worker-4] done  train_mobilenet ok 14.414s
+17:39:10 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:39:10 [MainProcess/worker-0] start infer_batch_resnet18
+17:39:10 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:39:10 [MainProcess/worker-2] start infer_offline_resnet18
+17:39:10 [MainProcess/worker-3] start train_resnet18
+17:39:10 [MainProcess/worker-4] start train_mobilenet
+17:39:15 [MainProcess/worker-0] done  infer_batch_resnet18 ok 4.681s
+17:39:17 [MainProcess/worker-2] done  infer_offline_resnet18 ok 6.965s
+17:39:21 [MainProcess/worker-4] done  train_mobilenet ok 11.223s
+17:39:23 [MainProcess/worker-3] done  train_resnet18 ok 12.51s
+17:39:23 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 12.677s
+17:39:23 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, fp32', 'duration_s': 18.733, 'peak_alloc_mb': 1823.2, 'peak_reserved_mb': 2862.0, 'gpu_delta_peak_mb': 2862.0, 'high_prio_avg_turnaround_s': 12.613, 'failed': 0, 'repeat': 3, 'quick': False}
+17:39:23 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, amp_all', 'duration_s': 14.424, 'peak_alloc_mb': 1196.5, 'peak_reserved_mb': 1702.0, 'gpu_delta_peak_mb': 1702.0, 'high_prio_avg_turnaround_s': 7.821, 'failed': 0, 'repeat': 3, 'quick': False}
+17:39:23 [MainProcess/MainThread]   {'experiment': 'concurrent_amp', 'variant': 'thread x5, amp_selective', 'duration_s': 12.681, 'peak_alloc_mb': 1437.7, 'peak_reserved_mb': 1990.0, 'gpu_delta_peak_mb': 1990.0, 'high_prio_avg_turnaround_s': 8.681, 'failed': 0, 'repeat': 3, 'quick': False}
+17:39:23 [MainProcess/MainThread]   device-wide GPU peak during 'concurrent_amp': 3732.3 MB (before 870.3 MB)
+17:39:23 [MainProcess/MainThread] results written to D:\AoL OS\results\final\optimizations.csv

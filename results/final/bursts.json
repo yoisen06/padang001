@@ -1,0 +1,12 @@
+{
+  "cuda-gpu|train_resnet18": 8.9755,
+  "cuda-gpu|train_mobilenet": 3.2382,
+  "cuda-gpu|infer_batch_resnet18": 2.0967,
+  "cuda-gpu|infer_realtime_mobilenet": 2.2922,
+  "cuda-gpu|infer_offline_resnet18": 3.8946,
+  "cpu-cpu|train_resnet18": 19.7575,
+  "cpu-cpu|train_mobilenet": 5.4925,
+  "cpu-cpu|infer_batch_resnet18": 3.8202,
+  "cpu-cpu|infer_realtime_mobilenet": 1.4363,
+  "cpu-cpu|infer_offline_resnet18": 7.1978
+}

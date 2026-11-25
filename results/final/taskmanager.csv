@@ -1,0 +1,16 @@
+experiment,variant,makespan_s,high_prio_avg_turnaround_s,avg_turnaround_s,gpu_delta_peak_mb,process_peak_reserved_mb,admission_max_in_use_mb,failed_or_rejected,statuses,quick,cap_mb,final_status,final_device,final_batch,fallback,attempts,total_s,accuracy,requests,answered,lost,duration_s,throughput_req_s,batches,p50_latency_ms,p95_latency_ms,ok,corrupt_input,invalid_input,invalid_output,fp32_fallback,cpu_fallback,clean_accuracy,producer_blocked_s,fault,status,worker,pid,error,skip_reasons
+admission,unguarded thread x5,18.693,12.83,14.285,2924.0,2862.0,,0,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+admission,admission slots=5 budget=2000MB,18.067,10.788,12.539,2034.0,2032.0,1936.0,0,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+admission,admission slots=2 (plain semaphore),18.701,7.386,11.096,2066.0,2066.0,1894.0,0,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+admission,admission + oversize task,18.183,11.001,10.55,2184.0,2184.0,1936.0,1,train_resnet18_bs256=rejected,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+oom_recovery,cap 750 MB: smaller batch succeeds,,,,,,,,,False,750,ok,cuda,16,smaller_batch,gpu bs=128: oom | gpu bs=64: oom | gpu bs=32: oom | gpu bs=16: ok,2.118,0.2778,,,,,,,,,,,,,,,,,,,,,,
+oom_recovery,cap 150 MB: GPU impossible -> CPU,,,,,,,,,False,150,ok,cpu,4,cpu,gpu bs=128: oom | gpu bs=64: oom | gpu bs=32: oom | gpu bs=16: oom | gpu bs=8: oom | gpu bs=4: oom | cpu bs=4: ok,7.156,0.2812,,,,,,,,,,,,,,,,,,,,,,
+inference_server,max_batch=1,,,,52.0,,,,,False,,,,,,,,,400,400,0,2.537,157.6,400,177.06,333.88,381,9,10,0,5,3,0.9062,0.628,,,,,,
+inference_server,max_batch=16,,,,214.0,,,,,False,,,,,,,,,400,400,0,1.761,227.1,123,19.7,116.29,381,9,10,0,5,9,0.9062,0.006,,,,,,
+faults,train_resnet18,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,ok,0,26512,,
+faults,crash_worker,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,crash,worker_crashed,1,,exit code 3,
+faults,train_mobilenet,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,ok,0,26512,,
+faults,infer_batch_resnet18,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,ok,0,26512,,
+faults,train_corrupt_batch,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,corrupt_batch,ok_with_skips,0,26512,,"step 2: bad shape (32, 3, 100, 224)"
+faults,train_nan_loss,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,nan_loss,invalid_data,0,26512,non-finite loss at step 2,
+faults,SUMMARY,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,2 not ok,,,"worker_restarts=1, makespan=2.263s",

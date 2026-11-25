@@ -1,0 +1,3 @@
+name,kind,arch,batch_size,epochs,priority,amp,subset,lr,device,status,error,images,accuracy,final_loss,start_wall,end_wall,duration_s,throughput_img_s,peak_alloc_mb,peak_reserved_mb
+reference_resnet18,train,resnet18,32,5,1,False,,0.0003,cuda,ok,,4065,0.9167,0.2494,1795599231.7177944,1795599247.3361752,15.618,260.3,876.5,1666.0
+reference_mobilenet_v3_small,train,mobilenet_v3_small,32,5,1,False,,0.0003,cuda,ok,,4065,0.8389,0.2686,1795599247.4481974,1795599253.3389747,5.891,690.1,526.4,968.0

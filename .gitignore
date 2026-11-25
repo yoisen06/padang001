@@ -1,0 +1,18 @@
+# Python environment and caches (recreate with the steps in README.md)
+.venv/
+.cache/
+__pycache__/
+*.pyc
+
+# Dataset, tensor cache and reference models (download / regenerate, see README.md)
+data/
+
+# Smoke-test and development results; only results/final is used in the report
+results/quick/
+results/dev/
+
+# Personal work log
+PROGRESS.md
+
+# Office lock files
+~$*

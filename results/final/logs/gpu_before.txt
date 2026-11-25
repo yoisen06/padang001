@@ -1,0 +1,2 @@
+﻿name, driver_version, memory.used [MiB], memory.total [MiB], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 3050 Laptop GPU, 616.92, 692 MiB, 4096 MiB, 52, 7.95 W

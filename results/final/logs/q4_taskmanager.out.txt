@@ -1,0 +1,76 @@
+﻿17:39:27 [MainProcess/MainThread] system: {'python': '3.13.7', 'torch': '2.11.0+cu128', 'cuda_runtime': '12.8', 'os': 'Windows 11', 'cpu': 'Intel64 Family 6 Model 141 Stepping 1, GenuineIntel', 'logical_cpus': 12, 'gpu': 'NVIDIA GeForce RTX 3050 Laptop GPU', 'gpu_total_mb': 4096}
+17:39:35 [MainProcess/MainThread] warmup: 7.50s
+17:39:35 [MainProcess/MainThread] === [1/4] admission
+17:39:56 [MainProcess/MainThread] VRAM estimates (MB): {'train_resnet18': 1256.0, 'train_mobilenet': 638.0, 'infer_batch_resnet18': 336.0, 'infer_realtime_mobilenet': 42.0, 'infer_offline_resnet18': 626.0}
+17:39:56 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:39:56 [MainProcess/worker-0] start infer_batch_resnet18
+17:39:56 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:39:56 [MainProcess/worker-2] start infer_offline_resnet18
+17:39:56 [MainProcess/worker-3] start train_resnet18
+17:39:56 [MainProcess/worker-4] start train_mobilenet
+17:40:03 [MainProcess/worker-0] done  infer_batch_resnet18 ok 6.967s
+17:40:07 [MainProcess/worker-2] done  infer_offline_resnet18 ok 10.578s
+17:40:13 [MainProcess/worker-3] done  train_resnet18 ok 17.272s
+17:40:14 [MainProcess/worker-4] done  train_mobilenet ok 17.897s
+17:40:15 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 18.687s
+17:40:15 [MainProcess/worker-0] admit infer_batch_resnet18 after 0.00s (need 336 MB)
+17:40:15 [MainProcess/worker-1] admit infer_realtime_mobilenet after 0.00s (need 42 MB)
+17:40:15 [MainProcess/worker-2] admit infer_offline_resnet18 after 0.00s (need 626 MB)
+17:40:19 [MainProcess/worker-3] admit train_resnet18 after 3.91s (need 1256 MB)
+17:40:22 [MainProcess/worker-4] admit train_mobilenet after 6.87s (need 638 MB)
+17:40:33 [MainProcess/worker-0] admit infer_batch_resnet18 after 0.00s (need 336 MB)
+17:40:33 [MainProcess/worker-1] admit infer_realtime_mobilenet after 0.00s (need 42 MB)
+17:40:35 [MainProcess/worker-2] admit infer_offline_resnet18 after 2.27s (need 626 MB)
+17:40:39 [MainProcess/worker-3] admit train_resnet18 after 6.20s (need 1256 MB)
+17:40:46 [MainProcess/worker-4] admit train_mobilenet after 12.61s (need 638 MB)
+17:40:52 [MainProcess/worker-0] admit infer_batch_resnet18 after 0.00s (need 336 MB)
+17:40:52 [MainProcess/worker-1] admit infer_realtime_mobilenet after 0.00s (need 42 MB)
+17:40:52 [MainProcess/worker-2] admit infer_offline_resnet18 after 0.00s (need 626 MB)
+17:40:56 [MainProcess/worker-3] admit train_resnet18 after 4.02s (need 1256 MB)
+17:40:59 [MainProcess/worker-4] admit train_mobilenet after 7.02s (need 638 MB)
+17:41:10 [MainProcess/MainThread]   {'experiment': 'admission', 'variant': 'unguarded thread x5', 'makespan_s': 18.693, 'high_prio_avg_turnaround_s': 12.83, 'avg_turnaround_s': 14.285, 'gpu_delta_peak_mb': 2924.0, 'process_peak_reserved_mb': 2862.0, 'admission_max_in_use_mb': None, 'failed_or_rejected': 0, 'statuses': '', 'quick': False}
+17:41:10 [MainProcess/MainThread]   {'experiment': 'admission', 'variant': 'admission slots=5 budget=2000MB', 'makespan_s': 18.067, 'high_prio_avg_turnaround_s': 10.788, 'avg_turnaround_s': 12.539, 'gpu_delta_peak_mb': 2034.0, 'process_peak_reserved_mb': 2032.0, 'admission_max_in_use_mb': 1936.0, 'failed_or_rejected': 0, 'statuses': '', 'quick': False}
+17:41:10 [MainProcess/MainThread]   {'experiment': 'admission', 'variant': 'admission slots=2 (plain semaphore)', 'makespan_s': 18.701, 'high_prio_avg_turnaround_s': 7.386, 'avg_turnaround_s': 11.096, 'gpu_delta_peak_mb': 2066.0, 'process_peak_reserved_mb': 2066.0, 'admission_max_in_use_mb': 1894.0, 'failed_or_rejected': 0, 'statuses': '', 'quick': False}
+17:41:10 [MainProcess/MainThread]   {'experiment': 'admission', 'variant': 'admission + oversize task', 'makespan_s': 18.183, 'high_prio_avg_turnaround_s': 11.001, 'avg_turnaround_s': 10.55, 'gpu_delta_peak_mb': 2184.0, 'process_peak_reserved_mb': 2184.0, 'admission_max_in_use_mb': 1936.0, 'failed_or_rejected': 1, 'statuses': 'train_resnet18_bs256=rejected', 'quick': False}
+17:41:10 [MainProcess/MainThread] === [2/4] oom
+17:41:10 [MainProcess/MainThread] OOM case: cap 750 MB: smaller batch succeeds
+17:41:10 [MainProcess/MainThread]   attempt gpu bs=128: oom
+17:41:10 [MainProcess/MainThread]   attempt gpu bs=64: oom
+17:41:11 [MainProcess/MainThread]   attempt gpu bs=32: oom
+17:41:12 [MainProcess/MainThread]   attempt gpu bs=16: ok
+17:41:12 [MainProcess/MainThread] OOM case: cap 150 MB: GPU impossible -> CPU
+17:41:12 [MainProcess/MainThread]   attempt gpu bs=128: oom
+17:41:12 [MainProcess/MainThread]   attempt gpu bs=64: oom
+17:41:13 [MainProcess/MainThread]   attempt gpu bs=32: oom
+17:41:13 [MainProcess/MainThread]   attempt gpu bs=16: oom
+17:41:13 [MainProcess/MainThread]   attempt gpu bs=8: oom
+17:41:13 [MainProcess/MainThread]   attempt gpu bs=4: oom
+17:41:19 [MainProcess/MainThread]   attempt cpu bs=4: ok
+17:41:19 [MainProcess/MainThread]   {'experiment': 'oom_recovery', 'variant': 'cap 750 MB: smaller batch succeeds', 'cap_mb': 750, 'final_status': 'ok', 'final_device': 'cuda', 'final_batch': 16, 'fallback': 'smaller_batch', 'attempts': 'gpu bs=128: oom | gpu bs=64: oom | gpu bs=32: oom | gpu bs=16: ok', 'total_s': 2.118, 'accuracy': 0.2778, 'quick': False}
+17:41:19 [MainProcess/MainThread]   {'experiment': 'oom_recovery', 'variant': 'cap 150 MB: GPU impossible -> CPU', 'cap_mb': 150, 'final_status': 'ok', 'final_device': 'cpu', 'final_batch': 4, 'fallback': 'cpu', 'attempts': 'gpu bs=128: oom | gpu bs=64: oom | gpu bs=32: oom | gpu bs=16: oom | gpu bs=8: oom | gpu bs=4: oom | cpu bs=4: ok', 'total_s': 7.156, 'accuracy': 0.2812, 'quick': False}
+17:41:19 [MainProcess/MainThread] === [3/4] server
+17:41:24 [MainProcess/MainThread]   {'experiment': 'inference_server', 'variant': 'max_batch=1', 'requests': 400, 'answered': 400, 'lost': 0, 'duration_s': 2.537, 'throughput_req_s': 157.6, 'batches': 400, 'p50_latency_ms': 177.06, 'p95_latency_ms': 333.88, 'ok': 381, 'corrupt_input': 9, 'invalid_input': 10, 'invalid_output': 0, 'fp32_fallback': 5, 'cpu_fallback': 3, 'clean_accuracy': 0.9062, 'producer_blocked_s': 0.628, 'gpu_delta_peak_mb': 52.0, 'quick': False}
+17:41:24 [MainProcess/MainThread]   {'experiment': 'inference_server', 'variant': 'max_batch=16', 'requests': 400, 'answered': 400, 'lost': 0, 'duration_s': 1.761, 'throughput_req_s': 227.1, 'batches': 123, 'p50_latency_ms': 19.7, 'p95_latency_ms': 116.29, 'ok': 381, 'corrupt_input': 9, 'invalid_input': 10, 'invalid_output': 0, 'fp32_fallback': 5, 'cpu_fallback': 9, 'clean_accuracy': 0.9062, 'producer_blocked_s': 0.006, 'gpu_delta_peak_mb': 214.0, 'quick': False}
+17:41:24 [MainProcess/MainThread] === [4/4] faults
+17:41:24 [MainProcess/MainThread] executor=process policy=fcfs slots=2 device=cuda order=['train_resnet18', 'crash_worker', 'train_mobilenet', 'infer_batch_resnet18', 'train_corrupt_batch', 'train_nan_loss']
+17:41:37 [MainProcess/MainThread] 2 worker processes ready in 12.37s (pids [25316, 26512]), GPU used 1113.3 MB
+17:41:37 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:41:37 [MainProcess/MainThread] dispatch crash_worker -> worker-1
+17:41:38 [MainProcess/MainThread] CRASH crash_worker worker_crashed 0.0s
+17:41:38 [MainProcess/MainThread] done  train_resnet18 ok 1.173s
+17:41:38 [MainProcess/MainThread] dispatch train_mobilenet -> worker-0
+17:41:38 [MainProcess/MainThread] done  train_mobilenet ok 0.391s
+17:41:38 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-0
+17:41:38 [MainProcess/MainThread] done  infer_batch_resnet18 ok 0.277s
+17:41:38 [MainProcess/MainThread] dispatch train_corrupt_batch -> worker-0
+17:41:39 [MainProcess/MainThread] done  train_corrupt_batch ok_with_skips 0.249s
+17:41:39 [MainProcess/MainThread] dispatch train_nan_loss -> worker-0
+17:41:39 [MainProcess/MainThread] done  train_nan_loss invalid_data 0.134s
+17:41:50 [MainProcess/MainThread]   {'experiment': 'faults', 'variant': 'train_resnet18', 'fault': None, 'status': 'ok', 'worker': 0, 'pid': 26512, 'error': '', 'skip_reasons': '', 'quick': False}
+17:41:50 [MainProcess/MainThread]   {'experiment': 'faults', 'variant': 'crash_worker', 'fault': 'crash', 'status': 'worker_crashed', 'worker': 1, 'pid': None, 'error': 'exit code 3', 'skip_reasons': '', 'quick': False}
+17:41:50 [MainProcess/MainThread]   {'experiment': 'faults', 'variant': 'train_mobilenet', 'fault': None, 'status': 'ok', 'worker': 0, 'pid': 26512, 'error': '', 'skip_reasons': '', 'quick': False}
+17:41:50 [MainProcess/MainThread]   {'experiment': 'faults', 'variant': 'infer_batch_resnet18', 'fault': None, 'status': 'ok', 'worker': 0, 'pid': 26512, 'error': '', 'skip_reasons': '', 'quick': False}
+17:41:50 [MainProcess/MainThread]   {'experiment': 'faults', 'variant': 'train_corrupt_batch', 'fault': 'corrupt_batch', 'status': 'ok_with_skips', 'worker': 0, 'pid': 26512, 'error': '', 'skip_reasons': 'step 2: bad shape (32, 3, 100, 224)', 'quick': False}
+17:41:50 [MainProcess/MainThread]   {'experiment': 'faults', 'variant': 'train_nan_loss', 'fault': 'nan_loss', 'status': 'invalid_data', 'worker': 0, 'pid': 26512, 'error': 'non-finite loss at step 2', 'skip_reasons': '', 'quick': False}
+17:41:50 [MainProcess/MainThread]   {'experiment': 'faults', 'variant': 'SUMMARY', 'status': '2 not ok', 'error': 'worker_restarts=1, makespan=2.263s', 'quick': False}
+17:41:50 [MainProcess/MainThread] results written to D:\AoL OS\results\final

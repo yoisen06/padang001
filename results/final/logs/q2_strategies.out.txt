@@ -1,0 +1,775 @@
+﻿17:13:47 [MainProcess/MainThread] system: {'python': '3.13.7', 'torch': '2.11.0+cu128', 'cuda_runtime': '12.8', 'os': 'Windows 11', 'cpu': 'Intel64 Family 6 Model 141 Stepping 1, GenuineIntel', 'logical_cpus': 12, 'gpu': 'NVIDIA GeForce RTX 3050 Laptop GPU', 'gpu_total_mb': 4096}
+17:13:55 [MainProcess/MainThread] warmup cuda: 7.12s
+17:13:55 [MainProcess/MainThread] === [1/36] repeat 1: sequential-fcfs-1 on cuda
+17:13:55 [MainProcess/MainThread] executor=sequential policy=fcfs slots=1 device=cuda order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:13:55 [MainProcess/MainThread] start train_resnet18
+17:14:04 [MainProcess/MainThread] done  train_resnet18 ok 9.642s
+17:14:04 [MainProcess/MainThread] start train_mobilenet
+17:14:08 [MainProcess/MainThread] done  train_mobilenet ok 3.555s
+17:14:08 [MainProcess/MainThread] start infer_batch_resnet18
+17:14:10 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.167s
+17:14:10 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:14:13 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.479s
+17:14:13 [MainProcess/MainThread] start infer_offline_resnet18
+17:14:17 [MainProcess/MainThread] done  infer_offline_resnet18 ok 4.034s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |          9.642 |            0.0 |          9.642 |          883.1 |          253.0 |         0.8833
+train_mobilenet |             ok |              2 |          3.555 |          9.653 |         13.208 |          526.1 |          686.1 |         0.6556
+infer_batch_resnet18 |             ok |              0 |          2.167 |         13.218 |         15.385 |          257.7 |          830.6 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.479 |         15.389 |         17.868 |           11.9 |          145.2 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          4.034 |          17.87 |         21.904 |          472.1 |          892.5 |         0.9167
+summary: {'strategy': 'sequential-fcfs-1', 'tasks': 5, 'failed': 0, 'makespan_s': 21.909, 'sum_task_time_s': 21.877, 'avg_waiting_s': 11.226, 'avg_turnaround_s': 15.601, 'high_prio_avg_turnaround_s': 16.627, 'max_task_peak_alloc_mb': 883.1, 'gpu_used_before_mb': 931.5, 'gpu_used_peak_mb': 2189.5, 'gpu_delta_peak_mb': 1258.0, 'executor': 'sequential', 'policy': 'fcfs', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 6, 'process_peak_alloc_mb': 489.3, 'process_peak_reserved_mb': 626.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:14:17 [MainProcess/MainThread] progress 1/36 | elapsed 29s | eta 1021s
+17:14:17 [MainProcess/MainThread] === [2/36] repeat 1: sequential-priority-1 on cuda
+17:14:17 [MainProcess/MainThread] executor=sequential policy=priority slots=1 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:14:17 [MainProcess/MainThread] start infer_batch_resnet18
+17:14:19 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.186s
+17:14:19 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:14:22 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.511s
+17:14:22 [MainProcess/MainThread] start infer_offline_resnet18
+17:14:26 [MainProcess/MainThread] done  infer_offline_resnet18 ok 4.124s
+17:14:26 [MainProcess/MainThread] start train_resnet18
+17:14:35 [MainProcess/MainThread] done  train_resnet18 ok 9.305s
+17:14:35 [MainProcess/MainThread] start train_mobilenet
+17:14:38 [MainProcess/MainThread] done  train_mobilenet ok 3.328s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.186 |            0.0 |          2.186 |          266.2 |          823.4 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.511 |           2.19 |          4.701 |           12.5 |          143.4 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          4.124 |          4.702 |          8.826 |          471.5 |          873.0 |         0.9167
+train_resnet18 |             ok |              2 |          9.305 |          8.832 |         18.137 |          875.6 |          262.1 |         0.8833
+train_mobilenet |             ok |              2 |          3.328 |         18.148 |         21.475 |          527.5 |          733.0 |         0.7444
+summary: {'strategy': 'sequential-priority-1', 'tasks': 5, 'failed': 0, 'makespan_s': 21.482, 'sum_task_time_s': 21.454, 'avg_waiting_s': 6.774, 'avg_turnaround_s': 11.065, 'high_prio_avg_turnaround_s': 3.443, 'max_task_peak_alloc_mb': 875.6, 'gpu_used_before_mb': 933.5, 'gpu_used_peak_mb': 2207.6, 'gpu_delta_peak_mb': 1274.1, 'executor': 'sequential', 'policy': 'priority', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 6, 'process_peak_alloc_mb': 544.7, 'process_peak_reserved_mb': 642.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:14:38 [MainProcess/MainThread] progress 2/36 | elapsed 51s | eta 864s
+17:14:38 [MainProcess/MainThread] === [3/36] repeat 1: sequential-sjf-1 on cuda
+17:14:38 [MainProcess/MainThread] SJF predicted bursts: infer_batch_resnet18=2.18s, infer_realtime_mobilenet=2.50s, train_mobilenet=3.44s, infer_offline_resnet18=4.08s, train_resnet18=9.47s
+17:14:38 [MainProcess/MainThread] executor=sequential policy=sjf slots=1 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'train_mobilenet', 'infer_offline_resnet18', 'train_resnet18']
+17:14:38 [MainProcess/MainThread] start infer_batch_resnet18
+17:14:41 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.188s
+17:14:41 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:14:43 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.423s
+17:14:43 [MainProcess/MainThread] start train_mobilenet
+17:14:46 [MainProcess/MainThread] done  train_mobilenet ok 3.396s
+17:14:46 [MainProcess/MainThread] start infer_offline_resnet18
+17:14:50 [MainProcess/MainThread] done  infer_offline_resnet18 ok 4.045s
+17:14:50 [MainProcess/MainThread] start train_resnet18
+17:15:00 [MainProcess/MainThread] done  train_resnet18 ok 9.461s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.188 |          0.001 |          2.189 |          266.2 |          822.7 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.423 |          2.193 |          4.615 |           12.5 |          148.6 |         0.8389
+train_mobilenet |             ok |              2 |          3.396 |          4.617 |          8.013 |          535.1 |          718.3 |         0.6833
+infer_offline_resnet18 |             ok |              1 |          4.045 |          8.021 |         12.066 |          471.5 |          889.9 |         0.9167
+train_resnet18 |             ok |              2 |          9.461 |         12.074 |         21.535 |          865.3 |          257.8 |         0.8944
+summary: {'strategy': 'sequential-sjf-1', 'tasks': 5, 'failed': 0, 'makespan_s': 21.545, 'sum_task_time_s': 21.513, 'avg_waiting_s': 5.381, 'avg_turnaround_s': 9.684, 'high_prio_avg_turnaround_s': 3.402, 'max_task_peak_alloc_mb': 865.3, 'gpu_used_before_mb': 935.2, 'gpu_used_peak_mb': 2222.3, 'gpu_delta_peak_mb': 1287.1, 'executor': 'sequential', 'policy': 'sjf', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 6, 'process_peak_alloc_mb': 882.5, 'process_peak_reserved_mb': 1264.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:15:00 [MainProcess/MainThread] progress 3/36 | elapsed 72s | eta 797s
+17:15:00 [MainProcess/MainThread] === [4/36] repeat 1: thread-fcfs-5 on cuda
+17:15:00 [MainProcess/MainThread] executor=thread policy=fcfs slots=5 device=cuda order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:15:00 [MainProcess/worker-0] start train_resnet18
+17:15:00 [MainProcess/worker-1] start train_mobilenet
+17:15:00 [MainProcess/worker-2] start infer_batch_resnet18
+17:15:00 [MainProcess/worker-3] start infer_realtime_mobilenet
+17:15:00 [MainProcess/worker-4] start infer_offline_resnet18
+17:15:10 [MainProcess/worker-2] done  infer_batch_resnet18 ok 9.742s
+17:15:10 [MainProcess/worker-4] done  infer_offline_resnet18 ok 10.343s
+17:15:18 [MainProcess/worker-0] done  train_resnet18 ok 17.957s
+17:15:19 [MainProcess/worker-1] done  train_mobilenet ok 18.684s
+17:15:19 [MainProcess/worker-3] done  infer_realtime_mobilenet ok 19.363s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         17.957 |          0.003 |          17.96 |                |          135.8 |         0.8833
+train_mobilenet |             ok |              2 |         18.684 |          0.004 |         18.688 |                |          130.5 |         0.6778
+infer_batch_resnet18 |             ok |              0 |          9.742 |          0.004 |          9.746 |                |          184.8 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         19.363 |          0.006 |         19.368 |                |           18.6 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         10.343 |          0.006 |         10.349 |                |          348.0 |         0.9167
+summary: {'strategy': 'thread-fcfs-5', 'tasks': 5, 'failed': 0, 'makespan_s': 19.371, 'sum_task_time_s': 76.089, 'avg_waiting_s': 0.005, 'avg_turnaround_s': 15.222, 'high_prio_avg_turnaround_s': 14.557, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 957.4, 'gpu_used_peak_mb': 3877.4, 'gpu_delta_peak_mb': 2920.0, 'executor': 'thread', 'policy': 'fcfs', 'slots': 5, 'device_kind': 'cuda', 'torch_threads_per_worker': 6, 'process_peak_alloc_mb': 2040.2, 'process_peak_reserved_mb': 2862.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:15:20 [MainProcess/MainThread] progress 4/36 | elapsed 92s | eta 736s
+17:15:20 [MainProcess/MainThread] === [5/36] repeat 1: thread-priority-5 on cuda
+17:15:20 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:15:20 [MainProcess/worker-0] start infer_batch_resnet18
+17:15:20 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:15:20 [MainProcess/worker-2] start infer_offline_resnet18
+17:15:20 [MainProcess/worker-3] start train_resnet18
+17:15:20 [MainProcess/worker-4] start train_mobilenet
+17:15:27 [MainProcess/worker-0] done  infer_batch_resnet18 ok 7.327s
+17:15:31 [MainProcess/worker-2] done  infer_offline_resnet18 ok 10.98s
+17:15:38 [MainProcess/worker-3] done  train_resnet18 ok 18.302s
+17:15:39 [MainProcess/worker-4] done  train_mobilenet ok 18.97s
+17:15:39 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 19.347s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          7.327 |          0.001 |          7.328 |                |          245.7 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         19.347 |          0.002 |         19.349 |                |           18.6 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          10.98 |          0.003 |         10.982 |                |          327.9 |         0.9167
+train_resnet18 |             ok |              2 |         18.302 |          0.003 |         18.306 |                |          133.3 |         0.8833
+train_mobilenet |             ok |              2 |          18.97 |          0.004 |         18.974 |                |          128.6 |         0.6722
+summary: {'strategy': 'thread-priority-5', 'tasks': 5, 'failed': 0, 'makespan_s': 19.352, 'sum_task_time_s': 74.926, 'avg_waiting_s': 0.003, 'avg_turnaround_s': 14.988, 'high_prio_avg_turnaround_s': 13.338, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 1015.4, 'gpu_used_peak_mb': 3881.4, 'gpu_delta_peak_mb': 2866.0, 'executor': 'thread', 'policy': 'priority', 'slots': 5, 'device_kind': 'cuda', 'torch_threads_per_worker': 6, 'process_peak_alloc_mb': 1913.7, 'process_peak_reserved_mb': 2862.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:15:39 [MainProcess/MainThread] progress 5/36 | elapsed 112s | eta 691s
+17:15:39 [MainProcess/MainThread] === [6/36] repeat 1: thread-priority-2 on cuda
+17:15:39 [MainProcess/MainThread] executor=thread policy=priority slots=2 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:15:39 [MainProcess/worker-0] start infer_batch_resnet18
+17:15:39 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:15:42 [MainProcess/worker-0] done  infer_batch_resnet18 ok 2.372s
+17:15:42 [MainProcess/worker-0] start infer_offline_resnet18
+17:15:46 [MainProcess/worker-0] done  infer_offline_resnet18 ok 4.109s
+17:15:46 [MainProcess/worker-0] start train_resnet18
+17:15:52 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 12.967s
+17:15:52 [MainProcess/worker-1] start train_mobilenet
+17:15:56 [MainProcess/worker-0] done  train_resnet18 ok 10.045s
+17:15:59 [MainProcess/worker-1] done  train_mobilenet ok 6.387s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.372 |          0.001 |          2.373 |                |          758.8 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         12.967 |          0.002 |         12.968 |                |           27.8 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          4.109 |          2.378 |          6.486 |                |          876.2 |         0.9167
+train_resnet18 |             ok |              2 |         10.045 |          6.491 |         16.536 |                |          242.8 |         0.8889
+train_mobilenet |             ok |              2 |          6.387 |         13.078 |         19.466 |                |          381.8 |         0.7722
+summary: {'strategy': 'thread-priority-2', 'tasks': 5, 'failed': 0, 'makespan_s': 19.478, 'sum_task_time_s': 35.88, 'avg_waiting_s': 4.39, 'avg_turnaround_s': 11.566, 'high_prio_avg_turnaround_s': 7.671, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 804.8, 'gpu_used_peak_mb': 2858.8, 'gpu_delta_peak_mb': 2054.0, 'executor': 'thread', 'policy': 'priority', 'slots': 2, 'device_kind': 'cuda', 'torch_threads_per_worker': 6, 'process_peak_alloc_mb': 1451.1, 'process_peak_reserved_mb': 2052.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:15:59 [MainProcess/MainThread] progress 6/36 | elapsed 131s | eta 656s
+17:15:59 [MainProcess/MainThread] === [7/36] repeat 1: process-priority-2 on cuda
+17:15:59 [MainProcess/MainThread] executor=process policy=priority slots=2 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:16:13 [MainProcess/MainThread] 2 worker processes ready in 14.81s (pids [25236, 27148]), GPU used 1059.8 MB
+17:16:13 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-0
+17:16:13 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-1
+17:16:17 [MainProcess/MainThread] done  infer_batch_resnet18 ok 3.55s
+17:16:17 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-0
+17:16:17 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 3.929s
+17:16:17 [MainProcess/MainThread] dispatch train_resnet18 -> worker-1
+17:16:27 [MainProcess/MainThread] done  infer_offline_resnet18 ok 10.027s
+17:16:27 [MainProcess/MainThread] dispatch train_mobilenet -> worker-0
+17:16:36 [MainProcess/MainThread] done  train_mobilenet ok 9.244s
+17:16:38 [MainProcess/MainThread] done  train_resnet18 ok 21.099s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |           3.55 |          0.001 |          3.551 |          266.2 |          507.1 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          3.929 |          0.002 |          3.931 |           17.5 |           91.6 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         10.027 |          3.555 |         13.582 |          471.5 |          359.0 |         0.9167
+train_resnet18 |             ok |              2 |         21.099 |          3.935 |         25.034 |          875.9 |          115.6 |         0.8889
+train_mobilenet |             ok |              2 |          9.244 |          13.59 |         22.834 |          535.1 |          263.8 |         0.6444
+summary: {'strategy': 'process-priority-2', 'tasks': 5, 'failed': 0, 'makespan_s': 25.047, 'sum_task_time_s': 47.849, 'avg_waiting_s': 4.217, 'avg_turnaround_s': 13.786, 'high_prio_avg_turnaround_s': 3.741, 'max_task_peak_alloc_mb': 875.9, 'gpu_used_before_mb': 806.8, 'gpu_used_peak_mb': 3063.6, 'gpu_delta_peak_mb': 2256.8, 'executor': 'process', 'policy': 'priority', 'slots': 2, 'device_kind': 'cuda', 'startup_s': 14.809, 'torch_threads_per_worker': 3, 'worker_init_s_avg': 10.494, 'worker_restarts': 0, 'workers_idle_delta_mb': 253.0, 'context_mb_per_worker': 126.5, 'sum_worker_peak_reserved_mb': 1918.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:16:39 [MainProcess/MainThread] progress 7/36 | elapsed 172s | eta 712s
+17:16:39 [MainProcess/MainThread] === [8/36] repeat 1: process-priority-3 on cuda
+17:16:39 [MainProcess/MainThread] executor=process policy=priority slots=3 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:16:56 [MainProcess/MainThread] 3 worker processes ready in 16.09s (pids [27688, 28428, 19628]), GPU used 1304.9 MB
+17:16:56 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-0
+17:16:56 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-1
+17:16:56 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-2
+17:17:02 [MainProcess/MainThread] done  infer_batch_resnet18 ok 6.491s
+17:17:02 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:17:03 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 7.286s
+17:17:03 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:17:09 [MainProcess/MainThread] done  infer_offline_resnet18 ok 13.112s
+17:17:14 [MainProcess/MainThread] done  train_mobilenet ok 11.15s
+17:17:19 [MainProcess/MainThread] done  train_resnet18 ok 17.194s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          6.491 |          0.001 |          6.492 |          266.2 |          277.3 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          7.286 |          0.002 |          7.288 |           17.5 |           49.4 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         13.112 |          0.002 |         13.114 |          480.6 |          274.6 |         0.9167
+train_resnet18 |             ok |              2 |         17.194 |          6.496 |         23.691 |          875.6 |          141.8 |         0.9111
+train_mobilenet |             ok |              2 |          11.15 |          7.293 |         18.442 |          535.1 |          218.7 |         0.6056
+summary: {'strategy': 'process-priority-3', 'tasks': 5, 'failed': 0, 'makespan_s': 23.7, 'sum_task_time_s': 55.233, 'avg_waiting_s': 2.759, 'avg_turnaround_s': 13.805, 'high_prio_avg_turnaround_s': 6.89, 'max_task_peak_alloc_mb': 875.6, 'gpu_used_before_mb': 928.6, 'gpu_used_peak_mb': 3808.5, 'gpu_delta_peak_mb': 2879.9, 'executor': 'process', 'policy': 'priority', 'slots': 3, 'device_kind': 'cuda', 'startup_s': 16.091, 'torch_threads_per_worker': 2, 'worker_init_s_avg': 11.102, 'worker_restarts': 0, 'workers_idle_delta_mb': 376.3, 'context_mb_per_worker': 125.4, 'sum_worker_peak_reserved_mb': 2532.0, 'repeat': 1, 'quick': False, 'workload': 'gpu'}
+17:17:20 [MainProcess/MainThread] progress 8/36 | elapsed 213s | eta 745s
+17:17:20 [MainProcess/MainThread] warmup cpu: 0.00s
+17:17:20 [MainProcess/MainThread] === [9/36] repeat 1: sequential-fcfs-1 on cpu
+17:17:20 [MainProcess/MainThread] executor=sequential policy=fcfs slots=1 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:17:20 [MainProcess/MainThread] start train_resnet18
+17:17:40 [MainProcess/MainThread] done  train_resnet18 ok 20.061s
+17:17:40 [MainProcess/MainThread] start train_mobilenet
+17:17:46 [MainProcess/MainThread] done  train_mobilenet ok 5.623s
+17:17:46 [MainProcess/MainThread] start infer_batch_resnet18
+17:17:50 [MainProcess/MainThread] done  infer_batch_resnet18 ok 3.925s
+17:17:50 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:17:51 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 1.422s
+17:17:51 [MainProcess/MainThread] start infer_offline_resnet18
+17:17:59 [MainProcess/MainThread] done  infer_offline_resnet18 ok 7.392s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         20.061 |            0.0 |         20.061 |                |           12.8 |            0.3
+train_mobilenet |             ok |              2 |          5.623 |         20.061 |         25.684 |                |           45.5 |         0.2722
+infer_batch_resnet18 |             ok |              0 |          3.925 |         25.688 |         29.613 |                |           45.9 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          1.422 |         29.614 |         31.035 |                |          126.6 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          7.392 |         31.036 |         38.428 |                |           48.7 |         0.9167
+summary: {'strategy': 'sequential-fcfs-1', 'tasks': 5, 'failed': 0, 'makespan_s': 38.428, 'sum_task_time_s': 38.423, 'avg_waiting_s': 21.28, 'avg_turnaround_s': 28.964, 'high_prio_avg_turnaround_s': 30.324, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 952.9, 'gpu_used_peak_mb': 952.9, 'gpu_delta_peak_mb': 0.0, 'executor': 'sequential', 'policy': 'fcfs', 'slots': 1, 'device_kind': 'cpu', 'torch_threads_per_worker': 6, 'repeat': 1, 'quick': False, 'workload': 'cpu'}
+17:17:59 [MainProcess/MainThread] progress 9/36 | elapsed 251s | eta 754s
+17:17:59 [MainProcess/MainThread] === [10/36] repeat 1: thread-fcfs-3 on cpu
+17:17:59 [MainProcess/MainThread] executor=thread policy=fcfs slots=3 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:17:59 [MainProcess/worker-0] start train_resnet18
+17:17:59 [MainProcess/worker-1] start train_mobilenet
+17:17:59 [MainProcess/worker-2] start infer_batch_resnet18
+17:18:07 [MainProcess/worker-2] done  infer_batch_resnet18 ok 8.634s
+17:18:07 [MainProcess/worker-2] start infer_realtime_mobilenet
+17:18:11 [MainProcess/worker-2] done  infer_realtime_mobilenet ok 3.155s
+17:18:11 [MainProcess/worker-2] start infer_offline_resnet18
+17:18:12 [MainProcess/worker-1] done  train_mobilenet ok 12.718s
+17:18:25 [MainProcess/worker-2] done  infer_offline_resnet18 ok 14.019s
+17:18:34 [MainProcess/worker-0] done  train_resnet18 ok 35.306s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         35.306 |          0.001 |         35.307 |                |            7.3 |         0.3111
+train_mobilenet |             ok |              2 |         12.718 |          0.001 |         12.719 |                |           20.1 |         0.2333
+infer_batch_resnet18 |             ok |              0 |          8.634 |          0.002 |          8.636 |                |           20.8 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          3.155 |          8.636 |         11.792 |                |           57.0 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         14.019 |         11.793 |         25.812 |                |           25.7 |         0.9167
+summary: {'strategy': 'thread-fcfs-3', 'tasks': 5, 'failed': 0, 'makespan_s': 35.309, 'sum_task_time_s': 73.832, 'avg_waiting_s': 4.087, 'avg_turnaround_s': 18.853, 'high_prio_avg_turnaround_s': 10.214, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 950.1, 'gpu_used_peak_mb': 955.6, 'gpu_delta_peak_mb': 5.5, 'executor': 'thread', 'policy': 'fcfs', 'slots': 3, 'device_kind': 'cpu', 'torch_threads_per_worker': 2, 'repeat': 1, 'quick': False, 'workload': 'cpu'}
+17:18:34 [MainProcess/MainThread] progress 10/36 | elapsed 287s | eta 745s
+17:18:34 [MainProcess/MainThread] === [11/36] repeat 1: process-fcfs-3 on cpu
+17:18:34 [MainProcess/MainThread] executor=process policy=fcfs slots=3 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:18:38 [MainProcess/MainThread] 3 worker processes ready in 4.29s (pids [11684, 21040, 20524]), GPU used 955.6 MB
+17:18:38 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:18:38 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:18:38 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-2
+17:18:47 [MainProcess/MainThread] done  infer_batch_resnet18 ok 8.589s
+17:18:47 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-2
+17:18:50 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.703s
+17:18:50 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-2
+17:18:51 [MainProcess/MainThread] done  train_mobilenet ok 12.609s
+17:19:02 [MainProcess/MainThread] done  infer_offline_resnet18 ok 12.641s
+17:19:13 [MainProcess/MainThread] done  train_resnet18 ok 34.789s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         34.789 |          0.001 |          34.79 |                |            7.4 |         0.3111
+train_mobilenet |             ok |              2 |         12.609 |          0.002 |          12.61 |                |           20.3 |         0.2556
+infer_batch_resnet18 |             ok |              0 |          8.589 |          0.002 |          8.591 |                |           21.0 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.703 |          8.593 |         11.296 |                |           66.6 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         12.641 |         11.299 |          23.94 |                |           28.5 |         0.9167
+summary: {'strategy': 'process-fcfs-3', 'tasks': 5, 'failed': 0, 'makespan_s': 34.792, 'sum_task_time_s': 71.331, 'avg_waiting_s': 3.979, 'avg_turnaround_s': 18.245, 'high_prio_avg_turnaround_s': 9.944, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 955.6, 'gpu_used_peak_mb': 955.7, 'gpu_delta_peak_mb': 0.1, 'executor': 'process', 'policy': 'fcfs', 'slots': 3, 'device_kind': 'cpu', 'startup_s': 4.292, 'torch_threads_per_worker': 2, 'worker_init_s_avg': 0.098, 'worker_restarts': 0, 'workers_idle_delta_mb': 0.0, 'context_mb_per_worker': 0.0, 'repeat': 1, 'quick': False, 'workload': 'cpu'}
+17:19:14 [MainProcess/MainThread] progress 11/36 | elapsed 327s | eta 742s
+17:19:14 [MainProcess/MainThread] === [12/36] repeat 1: process-fcfs-6 on cpu
+17:19:14 [MainProcess/MainThread] executor=process policy=fcfs slots=6 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:19:20 [MainProcess/MainThread] 6 worker processes ready in 5.32s (pids [3560, 19736, 22104, 31548, 8180, 22284]), GPU used 955.7 MB
+17:19:20 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:19:20 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:19:20 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-2
+17:19:20 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-3
+17:19:20 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-4
+17:19:22 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.512s
+17:19:32 [MainProcess/MainThread] done  infer_batch_resnet18 ok 12.122s
+17:19:34 [MainProcess/MainThread] done  train_mobilenet ok 14.944s
+17:19:41 [MainProcess/MainThread] done  infer_offline_resnet18 ok 21.666s
+17:20:06 [MainProcess/MainThread] done  train_resnet18 ok 46.419s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         46.419 |          0.001 |         46.419 |                |            5.5 |         0.3167
+train_mobilenet |             ok |              2 |         14.944 |          0.001 |         14.946 |                |           17.1 |         0.2611
+infer_batch_resnet18 |             ok |              0 |         12.122 |          0.002 |         12.124 |                |           14.8 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.512 |          0.002 |          2.515 |                |           71.7 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         21.666 |          0.003 |         21.669 |                |           16.6 |         0.9167
+summary: {'strategy': 'process-fcfs-6', 'tasks': 5, 'failed': 0, 'makespan_s': 46.422, 'sum_task_time_s': 97.663, 'avg_waiting_s': 0.002, 'avg_turnaround_s': 19.535, 'high_prio_avg_turnaround_s': 7.32, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 955.7, 'gpu_used_peak_mb': 977.1, 'gpu_delta_peak_mb': 21.4, 'executor': 'process', 'policy': 'fcfs', 'slots': 6, 'device_kind': 'cpu', 'startup_s': 5.317, 'torch_threads_per_worker': 1, 'worker_init_s_avg': 0.155, 'worker_restarts': 0, 'workers_idle_delta_mb': 0.0, 'context_mb_per_worker': 0.0, 'repeat': 1, 'quick': False, 'workload': 'cpu'}
+17:20:07 [MainProcess/MainThread] progress 12/36 | elapsed 380s | eta 760s
+17:20:07 [MainProcess/MainThread] === [13/36] repeat 2: sequential-fcfs-1 on cuda
+17:20:07 [MainProcess/MainThread] executor=sequential policy=fcfs slots=1 device=cuda order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:20:07 [MainProcess/MainThread] start train_resnet18
+17:20:17 [MainProcess/MainThread] done  train_resnet18 ok 9.24s
+17:20:17 [MainProcess/MainThread] start train_mobilenet
+17:20:20 [MainProcess/MainThread] done  train_mobilenet ok 3.229s
+17:20:20 [MainProcess/MainThread] start infer_batch_resnet18
+17:20:22 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.091s
+17:20:22 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:20:24 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.296s
+17:20:24 [MainProcess/MainThread] start infer_offline_resnet18
+17:20:28 [MainProcess/MainThread] done  infer_offline_resnet18 ok 3.961s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |           9.24 |            0.0 |           9.24 |          883.1 |          264.0 |         0.8778
+train_mobilenet |             ok |              2 |          3.229 |          9.259 |         12.488 |          526.1 |          755.3 |           0.65
+infer_batch_resnet18 |             ok |              0 |          2.091 |         12.497 |         14.588 |          257.7 |          860.8 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.296 |         14.591 |         16.887 |           11.9 |          156.8 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          3.961 |         16.889 |          20.85 |          472.1 |          909.0 |         0.9167
+summary: {'strategy': 'sequential-fcfs-1', 'tasks': 5, 'failed': 0, 'makespan_s': 20.854, 'sum_task_time_s': 20.817, 'avg_waiting_s': 10.647, 'avg_turnaround_s': 14.811, 'high_prio_avg_turnaround_s': 15.738, 'max_task_peak_alloc_mb': 883.1, 'gpu_used_before_mb': 976.2, 'gpu_used_peak_mb': 2273.8, 'gpu_delta_peak_mb': 1297.6, 'executor': 'sequential', 'policy': 'fcfs', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 489.3, 'process_peak_reserved_mb': 626.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:20:28 [MainProcess/MainThread] progress 13/36 | elapsed 401s | eta 709s
+17:20:28 [MainProcess/MainThread] === [14/36] repeat 2: sequential-priority-1 on cuda
+17:20:28 [MainProcess/MainThread] executor=sequential policy=priority slots=1 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:20:28 [MainProcess/MainThread] start infer_batch_resnet18
+17:20:30 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.086s
+17:20:30 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:20:33 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.315s
+17:20:33 [MainProcess/MainThread] start infer_offline_resnet18
+17:20:37 [MainProcess/MainThread] done  infer_offline_resnet18 ok 4.016s
+17:20:37 [MainProcess/MainThread] start train_resnet18
+17:20:46 [MainProcess/MainThread] done  train_resnet18 ok 8.893s
+17:20:46 [MainProcess/MainThread] start train_mobilenet
+17:20:49 [MainProcess/MainThread] done  train_mobilenet ok 3.19s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.086 |            0.0 |          2.086 |          266.2 |          863.0 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.315 |           2.09 |          4.404 |           12.5 |          155.5 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          4.016 |          4.406 |          8.423 |          471.5 |          896.3 |         0.9167
+train_resnet18 |             ok |              2 |          8.893 |          8.428 |         17.321 |          875.6 |          274.3 |         0.8944
+train_mobilenet |             ok |              2 |           3.19 |         17.332 |         20.522 |          527.5 |          764.6 |         0.7111
+summary: {'strategy': 'sequential-priority-1', 'tasks': 5, 'failed': 0, 'makespan_s': 20.53, 'sum_task_time_s': 20.5, 'avg_waiting_s': 6.451, 'avg_turnaround_s': 10.551, 'high_prio_avg_turnaround_s': 3.245, 'max_task_peak_alloc_mb': 875.6, 'gpu_used_before_mb': 817.5, 'gpu_used_peak_mb': 2089.5, 'gpu_delta_peak_mb': 1272.0, 'executor': 'sequential', 'policy': 'priority', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 544.7, 'process_peak_reserved_mb': 642.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:20:49 [MainProcess/MainThread] progress 14/36 | elapsed 421s | eta 662s
+17:20:49 [MainProcess/MainThread] === [15/36] repeat 2: sequential-sjf-1 on cuda
+17:20:49 [MainProcess/MainThread] SJF predicted bursts: infer_batch_resnet18=2.11s, infer_realtime_mobilenet=2.35s, train_mobilenet=3.26s, infer_offline_resnet18=4.01s, train_resnet18=9.12s
+17:20:49 [MainProcess/MainThread] executor=sequential policy=sjf slots=1 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'train_mobilenet', 'infer_offline_resnet18', 'train_resnet18']
+17:20:49 [MainProcess/MainThread] start infer_batch_resnet18
+17:20:51 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.118s
+17:20:51 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:20:53 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.391s
+17:20:53 [MainProcess/MainThread] start train_mobilenet
+17:20:57 [MainProcess/MainThread] done  train_mobilenet ok 3.285s
+17:20:57 [MainProcess/MainThread] start infer_offline_resnet18
+17:21:01 [MainProcess/MainThread] done  infer_offline_resnet18 ok 3.852s
+17:21:01 [MainProcess/MainThread] start train_resnet18
+17:21:10 [MainProcess/MainThread] done  train_resnet18 ok 8.926s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.118 |            0.0 |          2.118 |          266.2 |          850.0 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.391 |          2.122 |          4.513 |           12.5 |          150.6 |         0.8389
+train_mobilenet |             ok |              2 |          3.285 |          4.515 |            7.8 |          535.1 |          742.5 |         0.7389
+infer_offline_resnet18 |             ok |              1 |          3.852 |          7.808 |          11.66 |          471.5 |          934.5 |         0.9167
+train_resnet18 |             ok |              2 |          8.926 |         11.666 |         20.592 |          865.3 |          273.2 |         0.9056
+summary: {'strategy': 'sequential-sjf-1', 'tasks': 5, 'failed': 0, 'makespan_s': 20.601, 'sum_task_time_s': 20.572, 'avg_waiting_s': 5.222, 'avg_turnaround_s': 9.337, 'high_prio_avg_turnaround_s': 3.316, 'max_task_peak_alloc_mb': 865.3, 'gpu_used_before_mb': 817.5, 'gpu_used_peak_mb': 2081.5, 'gpu_delta_peak_mb': 1264.0, 'executor': 'sequential', 'policy': 'sjf', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 882.5, 'process_peak_reserved_mb': 1264.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:21:10 [MainProcess/MainThread] progress 15/36 | elapsed 442s | eta 619s
+17:21:10 [MainProcess/MainThread] === [16/36] repeat 2: thread-fcfs-5 on cuda
+17:21:10 [MainProcess/MainThread] executor=thread policy=fcfs slots=5 device=cuda order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:21:10 [MainProcess/worker-0] start train_resnet18
+17:21:10 [MainProcess/worker-1] start train_mobilenet
+17:21:10 [MainProcess/worker-2] start infer_batch_resnet18
+17:21:10 [MainProcess/worker-3] start infer_realtime_mobilenet
+17:21:10 [MainProcess/worker-4] start infer_offline_resnet18
+17:21:19 [MainProcess/worker-4] done  infer_offline_resnet18 ok 9.516s
+17:21:20 [MainProcess/worker-2] done  infer_batch_resnet18 ok 9.842s
+17:21:26 [MainProcess/worker-0] done  train_resnet18 ok 16.612s
+17:21:27 [MainProcess/worker-1] done  train_mobilenet ok 17.44s
+17:21:28 [MainProcess/worker-3] done  infer_realtime_mobilenet ok 17.964s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         16.612 |          0.001 |         16.613 |                |          146.8 |         0.9278
+train_mobilenet |             ok |              2 |          17.44 |          0.001 |         17.442 |                |          139.8 |         0.7167
+infer_batch_resnet18 |             ok |              0 |          9.842 |          0.002 |          9.844 |                |          182.9 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         17.964 |          0.002 |         17.966 |                |           20.0 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          9.516 |          0.003 |          9.519 |                |          378.3 |         0.9167
+summary: {'strategy': 'thread-fcfs-5', 'tasks': 5, 'failed': 0, 'makespan_s': 17.969, 'sum_task_time_s': 71.374, 'avg_waiting_s': 0.002, 'avg_turnaround_s': 14.277, 'high_prio_avg_turnaround_s': 13.905, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 817.5, 'gpu_used_peak_mb': 3679.5, 'gpu_delta_peak_mb': 2862.0, 'executor': 'thread', 'policy': 'fcfs', 'slots': 5, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 2040.2, 'process_peak_reserved_mb': 2862.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:21:28 [MainProcess/MainThread] progress 16/36 | elapsed 460s | eta 575s
+17:21:28 [MainProcess/MainThread] === [17/36] repeat 2: thread-priority-5 on cuda
+17:21:28 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:21:28 [MainProcess/worker-0] start infer_batch_resnet18
+17:21:28 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:21:28 [MainProcess/worker-2] start infer_offline_resnet18
+17:21:28 [MainProcess/worker-3] start train_resnet18
+17:21:28 [MainProcess/worker-4] start train_mobilenet
+17:21:35 [MainProcess/worker-0] done  infer_batch_resnet18 ok 7.214s
+17:21:38 [MainProcess/worker-2] done  infer_offline_resnet18 ok 10.528s
+17:21:45 [MainProcess/worker-3] done  train_resnet18 ok 16.91s
+17:21:45 [MainProcess/worker-4] done  train_mobilenet ok 17.616s
+17:21:46 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 18.048s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          7.214 |          0.001 |          7.215 |                |          249.5 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         18.048 |          0.001 |          18.05 |                |           19.9 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         10.528 |          0.002 |          10.53 |                |          342.0 |         0.9167
+train_resnet18 |             ok |              2 |          16.91 |          0.003 |         16.914 |                |          144.2 |         0.9111
+train_mobilenet |             ok |              2 |         17.616 |          0.004 |          17.62 |                |          138.5 |         0.7167
+summary: {'strategy': 'thread-priority-5', 'tasks': 5, 'failed': 0, 'makespan_s': 18.052, 'sum_task_time_s': 70.316, 'avg_waiting_s': 0.002, 'avg_turnaround_s': 14.066, 'high_prio_avg_turnaround_s': 12.633, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 817.5, 'gpu_used_peak_mb': 3679.5, 'gpu_delta_peak_mb': 2862.0, 'executor': 'thread', 'policy': 'priority', 'slots': 5, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 1842.5, 'process_peak_reserved_mb': 2862.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:21:46 [MainProcess/MainThread] progress 17/36 | elapsed 478s | eta 535s
+17:21:46 [MainProcess/MainThread] === [18/36] repeat 2: thread-priority-2 on cuda
+17:21:46 [MainProcess/MainThread] executor=thread policy=priority slots=2 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:21:46 [MainProcess/worker-0] start infer_batch_resnet18
+17:21:46 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:21:48 [MainProcess/worker-0] done  infer_batch_resnet18 ok 2.257s
+17:21:48 [MainProcess/worker-0] start infer_offline_resnet18
+17:21:52 [MainProcess/worker-0] done  infer_offline_resnet18 ok 3.976s
+17:21:52 [MainProcess/worker-0] start train_resnet18
+17:21:58 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 12.007s
+17:21:58 [MainProcess/worker-1] start train_mobilenet
+17:22:02 [MainProcess/worker-0] done  train_resnet18 ok 9.798s
+17:22:04 [MainProcess/worker-1] done  train_mobilenet ok 6.429s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.257 |          0.001 |          2.258 |                |          797.5 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         12.007 |          0.001 |         12.008 |                |           30.0 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          3.976 |          2.262 |          6.238 |                |          905.4 |         0.9167
+train_resnet18 |             ok |              2 |          9.798 |          6.243 |         16.041 |                |          248.9 |         0.8556
+train_mobilenet |             ok |              2 |          6.429 |         12.035 |         18.464 |                |          379.4 |            0.7
+summary: {'strategy': 'thread-priority-2', 'tasks': 5, 'failed': 0, 'makespan_s': 18.472, 'sum_task_time_s': 34.467, 'avg_waiting_s': 4.108, 'avg_turnaround_s': 11.002, 'high_prio_avg_turnaround_s': 7.133, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 817.5, 'gpu_used_peak_mb': 2881.5, 'gpu_delta_peak_mb': 2064.0, 'executor': 'thread', 'policy': 'priority', 'slots': 2, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 1445.5, 'process_peak_reserved_mb': 2060.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:22:04 [MainProcess/MainThread] progress 18/36 | elapsed 497s | eta 497s
+17:22:04 [MainProcess/MainThread] === [19/36] repeat 2: process-priority-2 on cuda
+17:22:04 [MainProcess/MainThread] executor=process policy=priority slots=2 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:22:18 [MainProcess/MainThread] 2 worker processes ready in 13.87s (pids [31464, 8116]), GPU used 1074.5 MB
+17:22:18 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-0
+17:22:18 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-1
+17:22:22 [MainProcess/MainThread] done  infer_batch_resnet18 ok 3.711s
+17:22:22 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-0
+17:22:22 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 3.942s
+17:22:22 [MainProcess/MainThread] dispatch train_resnet18 -> worker-1
+17:22:32 [MainProcess/MainThread] done  infer_offline_resnet18 ok 9.899s
+17:22:32 [MainProcess/MainThread] dispatch train_mobilenet -> worker-0
+17:22:41 [MainProcess/MainThread] done  train_mobilenet ok 9.107s
+17:22:43 [MainProcess/MainThread] done  train_resnet18 ok 20.567s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          3.711 |          0.001 |          3.712 |          266.2 |          485.1 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          3.942 |          0.002 |          3.944 |           17.5 |           91.3 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          9.899 |          3.716 |         13.615 |          471.5 |          363.7 |         0.9167
+train_resnet18 |             ok |              2 |         20.567 |          3.947 |         24.514 |          875.9 |          118.6 |            0.9
+train_mobilenet |             ok |              2 |          9.107 |         13.622 |         22.729 |          535.1 |          267.8 |           0.65
+summary: {'strategy': 'process-priority-2', 'tasks': 5, 'failed': 0, 'makespan_s': 24.525, 'sum_task_time_s': 47.226, 'avg_waiting_s': 4.258, 'avg_turnaround_s': 13.703, 'high_prio_avg_turnaround_s': 3.828, 'max_task_peak_alloc_mb': 875.9, 'gpu_used_before_mb': 821.5, 'gpu_used_peak_mb': 2956.5, 'gpu_delta_peak_mb': 2135.0, 'executor': 'process', 'policy': 'priority', 'slots': 2, 'device_kind': 'cuda', 'startup_s': 13.874, 'torch_threads_per_worker': 3, 'worker_init_s_avg': 9.624, 'worker_restarts': 0, 'workers_idle_delta_mb': 253.0, 'context_mb_per_worker': 126.5, 'sum_worker_peak_reserved_mb': 1918.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:22:44 [MainProcess/MainThread] progress 19/36 | elapsed 536s | eta 480s
+17:22:44 [MainProcess/MainThread] === [20/36] repeat 2: process-priority-3 on cuda
+17:22:44 [MainProcess/MainThread] executor=process policy=priority slots=3 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:22:59 [MainProcess/MainThread] 3 worker processes ready in 15.43s (pids [8712, 1984, 15768]), GPU used 1201.0 MB
+17:22:59 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-0
+17:22:59 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-1
+17:22:59 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-2
+17:23:05 [MainProcess/MainThread] done  infer_batch_resnet18 ok 6.111s
+17:23:05 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:23:06 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 6.762s
+17:23:06 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:23:12 [MainProcess/MainThread] done  infer_offline_resnet18 ok 12.376s
+17:23:17 [MainProcess/MainThread] done  train_mobilenet ok 10.841s
+17:23:22 [MainProcess/MainThread] done  train_resnet18 ok 16.829s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          6.111 |          0.001 |          6.112 |          266.2 |          294.6 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          6.762 |          0.002 |          6.764 |           17.5 |           53.2 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         12.376 |          0.003 |         12.379 |          480.6 |          290.9 |         0.9167
+train_resnet18 |             ok |              2 |         16.829 |          6.116 |         22.945 |          875.6 |          144.9 |         0.8167
+train_mobilenet |             ok |              2 |         10.841 |          6.768 |         17.608 |          535.1 |          225.0 |         0.6611
+summary: {'strategy': 'process-priority-3', 'tasks': 5, 'failed': 0, 'makespan_s': 22.958, 'sum_task_time_s': 52.919, 'avg_waiting_s': 2.578, 'avg_turnaround_s': 13.162, 'high_prio_avg_turnaround_s': 6.438, 'max_task_peak_alloc_mb': 875.6, 'gpu_used_before_mb': 821.5, 'gpu_used_peak_mb': 3677.0, 'gpu_delta_peak_mb': 2855.5, 'executor': 'process', 'policy': 'priority', 'slots': 3, 'device_kind': 'cuda', 'startup_s': 15.426, 'torch_threads_per_worker': 2, 'worker_init_s_avg': 10.867, 'worker_restarts': 0, 'workers_idle_delta_mb': 379.5, 'context_mb_per_worker': 126.5, 'sum_worker_peak_reserved_mb': 2532.0, 'repeat': 2, 'quick': False, 'workload': 'gpu'}
+17:23:23 [MainProcess/MainThread] progress 20/36 | elapsed 576s | eta 461s
+17:23:23 [MainProcess/MainThread] === [21/36] repeat 2: sequential-fcfs-1 on cpu
+17:23:23 [MainProcess/MainThread] executor=sequential policy=fcfs slots=1 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:23:23 [MainProcess/MainThread] start train_resnet18
+17:23:43 [MainProcess/MainThread] done  train_resnet18 ok 19.617s
+17:23:43 [MainProcess/MainThread] start train_mobilenet
+17:23:48 [MainProcess/MainThread] done  train_mobilenet ok 5.495s
+17:23:48 [MainProcess/MainThread] start infer_batch_resnet18
+17:23:52 [MainProcess/MainThread] done  infer_batch_resnet18 ok 3.676s
+17:23:52 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:23:53 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 1.397s
+17:23:53 [MainProcess/MainThread] start infer_offline_resnet18
+17:24:01 [MainProcess/MainThread] done  infer_offline_resnet18 ok 7.211s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         19.617 |            0.0 |         19.617 |                |           13.0 |            0.3
+train_mobilenet |             ok |              2 |          5.495 |         19.623 |         25.119 |                |           46.6 |         0.2722
+infer_batch_resnet18 |             ok |              0 |          3.676 |         25.124 |           28.8 |                |           49.0 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          1.397 |         28.802 |           30.2 |                |          128.8 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          7.211 |           30.2 |         37.411 |                |           49.9 |         0.9167
+summary: {'strategy': 'sequential-fcfs-1', 'tasks': 5, 'failed': 0, 'makespan_s': 37.413, 'sum_task_time_s': 37.396, 'avg_waiting_s': 20.75, 'avg_turnaround_s': 28.229, 'high_prio_avg_turnaround_s': 29.5, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.5, 'gpu_used_peak_mb': 821.5, 'gpu_delta_peak_mb': 0.0, 'executor': 'sequential', 'policy': 'fcfs', 'slots': 1, 'device_kind': 'cpu', 'torch_threads_per_worker': 6, 'repeat': 2, 'quick': False, 'workload': 'cpu'}
+17:24:01 [MainProcess/MainThread] progress 21/36 | elapsed 613s | eta 438s
+17:24:01 [MainProcess/MainThread] === [22/36] repeat 2: thread-fcfs-3 on cpu
+17:24:01 [MainProcess/MainThread] executor=thread policy=fcfs slots=3 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:24:01 [MainProcess/worker-0] start train_resnet18
+17:24:01 [MainProcess/worker-1] start train_mobilenet
+17:24:01 [MainProcess/worker-2] start infer_batch_resnet18
+17:24:09 [MainProcess/worker-2] done  infer_batch_resnet18 ok 8.331s
+17:24:09 [MainProcess/worker-2] start infer_realtime_mobilenet
+17:24:12 [MainProcess/worker-2] done  infer_realtime_mobilenet ok 3.085s
+17:24:12 [MainProcess/worker-2] start infer_offline_resnet18
+17:24:13 [MainProcess/worker-1] done  train_mobilenet ok 11.981s
+17:24:26 [MainProcess/worker-2] done  infer_offline_resnet18 ok 14.113s
+17:24:36 [MainProcess/worker-0] done  train_resnet18 ok 34.983s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         34.983 |          0.001 |         34.983 |                |            7.3 |         0.3222
+train_mobilenet |             ok |              2 |         11.981 |          0.001 |         11.983 |                |           21.4 |         0.2056
+infer_batch_resnet18 |             ok |              0 |          8.331 |          0.002 |          8.332 |                |           21.6 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          3.085 |          8.335 |          11.42 |                |           58.4 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         14.113 |         11.421 |         25.535 |                |           25.5 |         0.9167
+summary: {'strategy': 'thread-fcfs-3', 'tasks': 5, 'failed': 0, 'makespan_s': 34.986, 'sum_task_time_s': 72.493, 'avg_waiting_s': 3.952, 'avg_turnaround_s': 18.451, 'high_prio_avg_turnaround_s': 9.876, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.5, 'gpu_used_peak_mb': 821.5, 'gpu_delta_peak_mb': 0.0, 'executor': 'thread', 'policy': 'fcfs', 'slots': 3, 'device_kind': 'cpu', 'torch_threads_per_worker': 2, 'repeat': 2, 'quick': False, 'workload': 'cpu'}
+17:24:36 [MainProcess/MainThread] progress 22/36 | elapsed 648s | eta 413s
+17:24:36 [MainProcess/MainThread] === [23/36] repeat 2: process-fcfs-3 on cpu
+17:24:36 [MainProcess/MainThread] executor=process policy=fcfs slots=3 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:24:40 [MainProcess/MainThread] 3 worker processes ready in 4.45s (pids [20820, 17928, 30324]), GPU used 821.5 MB
+17:24:40 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:24:40 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:24:40 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-2
+17:24:48 [MainProcess/MainThread] done  infer_batch_resnet18 ok 8.236s
+17:24:48 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-2
+17:24:51 [MainProcess/MainThread] done  train_mobilenet ok 10.892s
+17:24:51 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-1
+17:24:51 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.759s
+17:25:06 [MainProcess/MainThread] done  infer_offline_resnet18 ok 14.826s
+17:25:15 [MainProcess/MainThread] done  train_resnet18 ok 34.982s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         34.982 |          0.001 |         34.983 |                |            7.3 |         0.2944
+train_mobilenet |             ok |              2 |         10.892 |          0.002 |         10.893 |                |           23.5 |         0.2222
+infer_batch_resnet18 |             ok |              0 |          8.236 |          0.002 |          8.239 |                |           21.9 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.759 |           8.24 |         10.999 |                |           65.3 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         14.826 |         10.898 |         25.725 |                |           24.3 |         0.9167
+summary: {'strategy': 'process-fcfs-3', 'tasks': 5, 'failed': 0, 'makespan_s': 34.985, 'sum_task_time_s': 71.695, 'avg_waiting_s': 3.829, 'avg_turnaround_s': 18.168, 'high_prio_avg_turnaround_s': 9.619, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.5, 'gpu_used_peak_mb': 821.5, 'gpu_delta_peak_mb': 0.0, 'executor': 'process', 'policy': 'fcfs', 'slots': 3, 'device_kind': 'cpu', 'startup_s': 4.45, 'torch_threads_per_worker': 2, 'worker_init_s_avg': 0.098, 'worker_restarts': 0, 'workers_idle_delta_mb': 0.0, 'context_mb_per_worker': 0.0, 'repeat': 2, 'quick': False, 'workload': 'cpu'}
+17:25:16 [MainProcess/MainThread] progress 23/36 | elapsed 689s | eta 389s
+17:25:16 [MainProcess/MainThread] === [24/36] repeat 2: process-fcfs-6 on cpu
+17:25:16 [MainProcess/MainThread] executor=process policy=fcfs slots=6 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:25:21 [MainProcess/MainThread] 6 worker processes ready in 5.33s (pids [9844, 21284, 17984, 18704, 15792, 5404]), GPU used 821.5 MB
+17:25:21 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:25:21 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:25:21 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-2
+17:25:21 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-3
+17:25:21 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-4
+17:25:24 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.58s
+17:25:34 [MainProcess/MainThread] done  infer_batch_resnet18 ok 12.742s
+17:25:36 [MainProcess/MainThread] done  train_mobilenet ok 14.581s
+17:25:45 [MainProcess/MainThread] done  infer_offline_resnet18 ok 23.429s
+17:26:09 [MainProcess/MainThread] done  train_resnet18 ok 47.941s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         47.941 |          0.001 |         47.942 |                |            5.3 |         0.2889
+train_mobilenet |             ok |              2 |         14.581 |          0.001 |         14.582 |                |           17.6 |         0.2833
+infer_batch_resnet18 |             ok |              0 |         12.742 |          0.002 |         12.744 |                |           14.1 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |           2.58 |          0.003 |          2.583 |                |           69.8 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         23.429 |          0.004 |         23.433 |                |           15.4 |         0.9167
+summary: {'strategy': 'process-fcfs-6', 'tasks': 5, 'failed': 0, 'makespan_s': 47.945, 'sum_task_time_s': 101.273, 'avg_waiting_s': 0.002, 'avg_turnaround_s': 20.257, 'high_prio_avg_turnaround_s': 7.663, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.5, 'gpu_used_peak_mb': 821.6, 'gpu_delta_peak_mb': 0.1, 'executor': 'process', 'policy': 'fcfs', 'slots': 6, 'device_kind': 'cpu', 'startup_s': 5.334, 'torch_threads_per_worker': 1, 'worker_init_s_avg': 0.134, 'worker_restarts': 0, 'workers_idle_delta_mb': 0.0, 'context_mb_per_worker': 0.0, 'repeat': 2, 'quick': False, 'workload': 'cpu'}
+17:26:11 [MainProcess/MainThread] progress 24/36 | elapsed 743s | eta 372s
+17:26:11 [MainProcess/MainThread] === [25/36] repeat 3: sequential-fcfs-1 on cuda
+17:26:11 [MainProcess/MainThread] executor=sequential policy=fcfs slots=1 device=cuda order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:26:11 [MainProcess/MainThread] start train_resnet18
+17:26:20 [MainProcess/MainThread] done  train_resnet18 ok 9.109s
+17:26:20 [MainProcess/MainThread] start train_mobilenet
+17:26:23 [MainProcess/MainThread] done  train_mobilenet ok 3.193s
+17:26:23 [MainProcess/MainThread] start infer_batch_resnet18
+17:26:25 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.119s
+17:26:25 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:26:28 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.225s
+17:26:28 [MainProcess/MainThread] start infer_offline_resnet18
+17:26:31 [MainProcess/MainThread] done  infer_offline_resnet18 ok 3.912s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |          9.109 |            0.0 |          9.109 |          883.1 |          267.8 |         0.8833
+train_mobilenet |             ok |              2 |          3.193 |          9.119 |         12.312 |          526.1 |          763.7 |           0.65
+infer_batch_resnet18 |             ok |              0 |          2.119 |          12.32 |          14.44 |          257.7 |          849.4 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.225 |         14.444 |         16.669 |           11.9 |          161.8 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          3.912 |          16.67 |         20.583 |          472.1 |          920.2 |         0.9167
+summary: {'strategy': 'sequential-fcfs-1', 'tasks': 5, 'failed': 0, 'makespan_s': 20.588, 'sum_task_time_s': 20.558, 'avg_waiting_s': 10.511, 'avg_turnaround_s': 14.623, 'high_prio_avg_turnaround_s': 15.555, 'max_task_peak_alloc_mb': 883.1, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 2077.6, 'gpu_delta_peak_mb': 1256.0, 'executor': 'sequential', 'policy': 'fcfs', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 489.3, 'process_peak_reserved_mb': 626.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:26:31 [MainProcess/MainThread] progress 25/36 | elapsed 764s | eta 336s
+17:26:31 [MainProcess/MainThread] === [26/36] repeat 3: sequential-priority-1 on cuda
+17:26:31 [MainProcess/MainThread] executor=sequential policy=priority slots=1 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:26:32 [MainProcess/MainThread] start infer_batch_resnet18
+17:26:34 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.074s
+17:26:34 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:26:36 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.262s
+17:26:36 [MainProcess/MainThread] start infer_offline_resnet18
+17:26:40 [MainProcess/MainThread] done  infer_offline_resnet18 ok 3.902s
+17:26:40 [MainProcess/MainThread] start train_resnet18
+17:26:49 [MainProcess/MainThread] done  train_resnet18 ok 8.893s
+17:26:49 [MainProcess/MainThread] start train_mobilenet
+17:26:52 [MainProcess/MainThread] done  train_mobilenet ok 3.191s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.074 |            0.0 |          2.075 |          266.2 |          867.8 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.262 |          2.078 |           4.34 |           12.5 |          159.2 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          3.902 |          4.342 |          8.244 |          471.5 |          922.6 |         0.9167
+train_resnet18 |             ok |              2 |          8.893 |           8.25 |         17.143 |          875.6 |          274.3 |         0.9056
+train_mobilenet |             ok |              2 |          3.191 |         17.154 |         20.344 |          527.5 |          764.4 |         0.7444
+summary: {'strategy': 'sequential-priority-1', 'tasks': 5, 'failed': 0, 'makespan_s': 20.353, 'sum_task_time_s': 20.322, 'avg_waiting_s': 6.365, 'avg_turnaround_s': 10.429, 'high_prio_avg_turnaround_s': 3.208, 'max_task_peak_alloc_mb': 875.6, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 2093.6, 'gpu_delta_peak_mb': 1272.0, 'executor': 'sequential', 'policy': 'priority', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 544.7, 'process_peak_reserved_mb': 642.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:26:52 [MainProcess/MainThread] progress 26/36 | elapsed 784s | eta 302s
+17:26:52 [MainProcess/MainThread] === [27/36] repeat 3: sequential-sjf-1 on cuda
+17:26:52 [MainProcess/MainThread] SJF predicted bursts: infer_batch_resnet18=2.10s, infer_realtime_mobilenet=2.28s, train_mobilenet=3.21s, infer_offline_resnet18=3.91s, train_resnet18=8.98s
+17:26:52 [MainProcess/MainThread] executor=sequential policy=sjf slots=1 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'train_mobilenet', 'infer_offline_resnet18', 'train_resnet18']
+17:26:52 [MainProcess/MainThread] start infer_batch_resnet18
+17:26:54 [MainProcess/MainThread] done  infer_batch_resnet18 ok 2.098s
+17:26:54 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:26:56 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.305s
+17:26:56 [MainProcess/MainThread] start train_mobilenet
+17:27:00 [MainProcess/MainThread] done  train_mobilenet ok 3.265s
+17:27:00 [MainProcess/MainThread] start infer_offline_resnet18
+17:27:04 [MainProcess/MainThread] done  infer_offline_resnet18 ok 3.877s
+17:27:04 [MainProcess/MainThread] start train_resnet18
+17:27:13 [MainProcess/MainThread] done  train_resnet18 ok 8.971s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.098 |            0.0 |          2.098 |          266.2 |          858.0 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.305 |          2.103 |          4.407 |           12.5 |          156.2 |         0.8389
+train_mobilenet |             ok |              2 |          3.265 |          4.409 |          7.674 |          535.1 |          747.1 |         0.6833
+infer_offline_resnet18 |             ok |              1 |          3.877 |          7.682 |         11.559 |          471.5 |          928.5 |         0.9167
+train_resnet18 |             ok |              2 |          8.971 |         11.564 |         20.535 |          865.3 |          271.9 |         0.9056
+summary: {'strategy': 'sequential-sjf-1', 'tasks': 5, 'failed': 0, 'makespan_s': 20.544, 'sum_task_time_s': 20.516, 'avg_waiting_s': 5.152, 'avg_turnaround_s': 9.255, 'high_prio_avg_turnaround_s': 3.252, 'max_task_peak_alloc_mb': 865.3, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 2085.6, 'gpu_delta_peak_mb': 1264.0, 'executor': 'sequential', 'policy': 'sjf', 'slots': 1, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 882.5, 'process_peak_reserved_mb': 1264.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:27:13 [MainProcess/MainThread] progress 27/36 | elapsed 805s | eta 268s
+17:27:13 [MainProcess/MainThread] === [28/36] repeat 3: thread-fcfs-5 on cuda
+17:27:13 [MainProcess/MainThread] executor=thread policy=fcfs slots=5 device=cuda order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:27:13 [MainProcess/worker-0] start train_resnet18
+17:27:13 [MainProcess/worker-1] start train_mobilenet
+17:27:13 [MainProcess/worker-2] start infer_batch_resnet18
+17:27:13 [MainProcess/worker-3] start infer_realtime_mobilenet
+17:27:13 [MainProcess/worker-4] start infer_offline_resnet18
+17:27:21 [MainProcess/worker-2] done  infer_batch_resnet18 ok 8.681s
+17:27:22 [MainProcess/worker-4] done  infer_offline_resnet18 ok 9.558s
+17:27:29 [MainProcess/worker-0] done  train_resnet18 ok 16.748s
+17:27:30 [MainProcess/worker-1] done  train_mobilenet ok 17.488s
+17:27:31 [MainProcess/worker-3] done  infer_realtime_mobilenet ok 18.143s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         16.748 |          0.001 |         16.749 |                |          145.6 |            0.9
+train_mobilenet |             ok |              2 |         17.488 |          0.001 |          17.49 |                |          139.5 |         0.7111
+infer_batch_resnet18 |             ok |              0 |          8.681 |          0.003 |          8.684 |                |          207.3 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         18.143 |          0.003 |         18.146 |                |           19.8 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          9.558 |          0.004 |          9.562 |                |          376.7 |         0.9167
+summary: {'strategy': 'thread-fcfs-5', 'tasks': 5, 'failed': 0, 'makespan_s': 18.149, 'sum_task_time_s': 70.618, 'avg_waiting_s': 0.002, 'avg_turnaround_s': 14.126, 'high_prio_avg_turnaround_s': 13.415, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 3683.6, 'gpu_delta_peak_mb': 2862.0, 'executor': 'thread', 'policy': 'fcfs', 'slots': 5, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 2103.8, 'process_peak_reserved_mb': 2862.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:27:31 [MainProcess/MainThread] progress 28/36 | elapsed 823s | eta 235s
+17:27:31 [MainProcess/MainThread] === [29/36] repeat 3: thread-priority-5 on cuda
+17:27:31 [MainProcess/MainThread] executor=thread policy=priority slots=5 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:27:31 [MainProcess/worker-0] start infer_batch_resnet18
+17:27:31 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:27:31 [MainProcess/worker-2] start infer_offline_resnet18
+17:27:31 [MainProcess/worker-3] start train_resnet18
+17:27:31 [MainProcess/worker-4] start train_mobilenet
+17:27:38 [MainProcess/worker-0] done  infer_batch_resnet18 ok 7.353s
+17:27:41 [MainProcess/worker-2] done  infer_offline_resnet18 ok 10.326s
+17:27:48 [MainProcess/worker-3] done  train_resnet18 ok 17.018s
+17:27:48 [MainProcess/worker-4] done  train_mobilenet ok 17.462s
+17:27:49 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 17.741s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          7.353 |          0.001 |          7.354 |                |          244.8 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |         17.741 |          0.002 |         17.743 |                |           20.3 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         10.326 |          0.002 |         10.328 |                |          348.6 |         0.9167
+train_resnet18 |             ok |              2 |         17.018 |          0.003 |         17.021 |                |          143.3 |         0.9167
+train_mobilenet |             ok |              2 |         17.462 |          0.004 |         17.465 |                |          139.7 |         0.7111
+summary: {'strategy': 'thread-priority-5', 'tasks': 5, 'failed': 0, 'makespan_s': 17.745, 'sum_task_time_s': 69.9, 'avg_waiting_s': 0.002, 'avg_turnaround_s': 13.982, 'high_prio_avg_turnaround_s': 12.548, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 3683.6, 'gpu_delta_peak_mb': 2862.0, 'executor': 'thread', 'policy': 'priority', 'slots': 5, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 1902.5, 'process_peak_reserved_mb': 2862.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:27:49 [MainProcess/MainThread] progress 29/36 | elapsed 841s | eta 203s
+17:27:49 [MainProcess/MainThread] === [30/36] repeat 3: thread-priority-2 on cuda
+17:27:49 [MainProcess/MainThread] executor=thread policy=priority slots=2 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:27:49 [MainProcess/worker-0] start infer_batch_resnet18
+17:27:49 [MainProcess/worker-1] start infer_realtime_mobilenet
+17:27:51 [MainProcess/worker-0] done  infer_batch_resnet18 ok 2.218s
+17:27:51 [MainProcess/worker-0] start infer_offline_resnet18
+17:27:55 [MainProcess/worker-0] done  infer_offline_resnet18 ok 3.939s
+17:27:55 [MainProcess/worker-0] start train_resnet18
+17:28:00 [MainProcess/worker-1] done  infer_realtime_mobilenet ok 11.38s
+17:28:00 [MainProcess/worker-1] start train_mobilenet
+17:28:05 [MainProcess/worker-0] done  train_resnet18 ok 9.845s
+17:28:07 [MainProcess/worker-1] done  train_mobilenet ok 6.885s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          2.218 |          0.001 |          2.219 |                |          811.7 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          11.38 |          0.002 |         11.382 |                |           31.6 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          3.939 |          2.222 |          6.161 |                |          914.0 |         0.9167
+train_resnet18 |             ok |              2 |          9.845 |          6.166 |         16.011 |                |          247.7 |         0.8778
+train_mobilenet |             ok |              2 |          6.885 |          11.49 |         18.375 |                |          354.2 |         0.7389
+summary: {'strategy': 'thread-priority-2', 'tasks': 5, 'failed': 0, 'makespan_s': 18.385, 'sum_task_time_s': 34.267, 'avg_waiting_s': 3.976, 'avg_turnaround_s': 10.83, 'high_prio_avg_turnaround_s': 6.8, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 2853.6, 'gpu_delta_peak_mb': 2032.0, 'executor': 'thread', 'policy': 'priority', 'slots': 2, 'device_kind': 'cuda', 'torch_threads_per_worker': 2, 'process_peak_alloc_mb': 1449.0, 'process_peak_reserved_mb': 2032.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:28:07 [MainProcess/MainThread] progress 30/36 | elapsed 860s | eta 172s
+17:28:07 [MainProcess/MainThread] === [31/36] repeat 3: process-priority-2 on cuda
+17:28:07 [MainProcess/MainThread] executor=process policy=priority slots=2 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:28:21 [MainProcess/MainThread] 2 worker processes ready in 13.72s (pids [2576, 8336]), GPU used 1074.6 MB
+17:28:21 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-0
+17:28:21 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-1
+17:28:25 [MainProcess/MainThread] done  infer_batch_resnet18 ok 3.739s
+17:28:25 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-0
+17:28:25 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 3.906s
+17:28:25 [MainProcess/MainThread] dispatch train_resnet18 -> worker-1
+17:28:35 [MainProcess/MainThread] done  infer_offline_resnet18 ok 9.965s
+17:28:35 [MainProcess/MainThread] dispatch train_mobilenet -> worker-0
+17:28:44 [MainProcess/MainThread] done  train_mobilenet ok 9.11s
+17:28:46 [MainProcess/MainThread] done  train_resnet18 ok 20.658s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          3.739 |          0.001 |          3.741 |          266.2 |          481.3 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          3.906 |          0.002 |          3.908 |           17.5 |           92.2 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          9.965 |          3.745 |          13.71 |          471.5 |          361.3 |         0.9167
+train_resnet18 |             ok |              2 |         20.658 |          3.911 |         24.569 |          875.9 |          118.1 |         0.9056
+train_mobilenet |             ok |              2 |           9.11 |         13.716 |         22.827 |          535.1 |          267.7 |         0.6889
+summary: {'strategy': 'process-priority-2', 'tasks': 5, 'failed': 0, 'makespan_s': 24.579, 'sum_task_time_s': 47.378, 'avg_waiting_s': 4.275, 'avg_turnaround_s': 13.751, 'high_prio_avg_turnaround_s': 3.825, 'max_task_peak_alloc_mb': 875.9, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 2956.6, 'gpu_delta_peak_mb': 2135.0, 'executor': 'process', 'policy': 'priority', 'slots': 2, 'device_kind': 'cuda', 'startup_s': 13.719, 'torch_threads_per_worker': 3, 'worker_init_s_avg': 9.393, 'worker_restarts': 0, 'workers_idle_delta_mb': 253.0, 'context_mb_per_worker': 126.5, 'sum_worker_peak_reserved_mb': 1918.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:28:46 [MainProcess/MainThread] progress 31/36 | elapsed 899s | eta 145s
+17:28:46 [MainProcess/MainThread] === [32/36] repeat 3: process-priority-3 on cuda
+17:28:46 [MainProcess/MainThread] executor=process policy=priority slots=3 device=cuda order=['infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18', 'train_resnet18', 'train_mobilenet']
+17:29:01 [MainProcess/MainThread] 3 worker processes ready in 14.94s (pids [8384, 17344, 19644]), GPU used 1201.1 MB
+17:29:01 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-0
+17:29:01 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-1
+17:29:01 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-2
+17:29:08 [MainProcess/MainThread] done  infer_batch_resnet18 ok 6.158s
+17:29:08 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:29:08 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 6.828s
+17:29:08 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:29:14 [MainProcess/MainThread] done  infer_offline_resnet18 ok 12.51s
+17:29:19 [MainProcess/MainThread] done  train_mobilenet ok 10.722s
+17:29:24 [MainProcess/MainThread] done  train_resnet18 ok 16.82s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+infer_batch_resnet18 |             ok |              0 |          6.158 |          0.001 |           6.16 |          266.2 |          292.3 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          6.828 |          0.002 |           6.83 |           17.5 |           52.7 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          12.51 |          0.002 |         12.513 |          480.6 |          287.8 |         0.9167
+train_resnet18 |             ok |              2 |          16.82 |          6.164 |         22.984 |          875.6 |          145.0 |         0.9333
+train_mobilenet |             ok |              2 |         10.722 |          6.833 |         17.556 |          535.1 |          227.5 |         0.7056
+summary: {'strategy': 'process-priority-3', 'tasks': 5, 'failed': 0, 'makespan_s': 22.994, 'sum_task_time_s': 53.038, 'avg_waiting_s': 2.6, 'avg_turnaround_s': 13.209, 'high_prio_avg_turnaround_s': 6.495, 'max_task_peak_alloc_mb': 875.6, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 3677.1, 'gpu_delta_peak_mb': 2855.5, 'executor': 'process', 'policy': 'priority', 'slots': 3, 'device_kind': 'cuda', 'startup_s': 14.939, 'torch_threads_per_worker': 2, 'worker_init_s_avg': 10.49, 'worker_restarts': 0, 'workers_idle_delta_mb': 379.5, 'context_mb_per_worker': 126.5, 'sum_worker_peak_reserved_mb': 2532.0, 'repeat': 3, 'quick': False, 'workload': 'gpu'}
+17:29:25 [MainProcess/MainThread] progress 32/36 | elapsed 938s | eta 117s
+17:29:25 [MainProcess/MainThread] === [33/36] repeat 3: sequential-fcfs-1 on cpu
+17:29:25 [MainProcess/MainThread] executor=sequential policy=fcfs slots=1 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:29:25 [MainProcess/MainThread] start train_resnet18
+17:29:45 [MainProcess/MainThread] done  train_resnet18 ok 19.676s
+17:29:45 [MainProcess/MainThread] start train_mobilenet
+17:29:51 [MainProcess/MainThread] done  train_mobilenet ok 5.426s
+17:29:51 [MainProcess/MainThread] start infer_batch_resnet18
+17:29:54 [MainProcess/MainThread] done  infer_batch_resnet18 ok 3.84s
+17:29:54 [MainProcess/MainThread] start infer_realtime_mobilenet
+17:29:56 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 1.463s
+17:29:56 [MainProcess/MainThread] start infer_offline_resnet18
+17:30:03 [MainProcess/MainThread] done  infer_offline_resnet18 ok 7.094s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         19.676 |            0.0 |         19.676 |                |           13.0 |            0.3
+train_mobilenet |             ok |              2 |          5.426 |          19.68 |         25.106 |                |           47.2 |         0.2722
+infer_batch_resnet18 |             ok |              0 |           3.84 |         25.114 |         28.955 |                |           46.9 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          1.463 |         28.957 |         30.421 |                |          123.0 |         0.8389
+infer_offline_resnet18 |             ok |              1 |          7.094 |         30.421 |         37.515 |                |           50.7 |         0.9167
+summary: {'strategy': 'sequential-fcfs-1', 'tasks': 5, 'failed': 0, 'makespan_s': 37.517, 'sum_task_time_s': 37.499, 'avg_waiting_s': 20.834, 'avg_turnaround_s': 28.335, 'high_prio_avg_turnaround_s': 29.688, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 821.6, 'gpu_used_peak_mb': 824.8, 'gpu_delta_peak_mb': 3.2, 'executor': 'sequential', 'policy': 'fcfs', 'slots': 1, 'device_kind': 'cpu', 'torch_threads_per_worker': 6, 'repeat': 3, 'quick': False, 'workload': 'cpu'}
+17:30:03 [MainProcess/MainThread] progress 33/36 | elapsed 976s | eta 89s
+17:30:03 [MainProcess/MainThread] === [34/36] repeat 3: thread-fcfs-3 on cpu
+17:30:03 [MainProcess/MainThread] executor=thread policy=fcfs slots=3 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:30:03 [MainProcess/worker-0] start train_resnet18
+17:30:03 [MainProcess/worker-1] start train_mobilenet
+17:30:03 [MainProcess/worker-2] start infer_batch_resnet18
+17:30:11 [MainProcess/worker-2] done  infer_batch_resnet18 ok 8.321s
+17:30:11 [MainProcess/worker-2] start infer_realtime_mobilenet
+17:30:15 [MainProcess/worker-2] done  infer_realtime_mobilenet ok 3.079s
+17:30:15 [MainProcess/worker-2] start infer_offline_resnet18
+17:30:15 [MainProcess/worker-1] done  train_mobilenet ok 11.485s
+17:30:28 [MainProcess/worker-2] done  infer_offline_resnet18 ok 13.655s
+17:30:37 [MainProcess/worker-0] done  train_resnet18 ok 33.821s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         33.821 |          0.001 |         33.822 |                |            7.6 |            0.3
+train_mobilenet |             ok |              2 |         11.485 |          0.001 |         11.486 |                |           22.3 |         0.2056
+infer_batch_resnet18 |             ok |              0 |          8.321 |          0.002 |          8.323 |                |           21.6 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          3.079 |          8.325 |         11.403 |                |           58.5 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         13.655 |         11.405 |          25.06 |                |           26.4 |         0.9167
+summary: {'strategy': 'thread-fcfs-3', 'tasks': 5, 'failed': 0, 'makespan_s': 33.823, 'sum_task_time_s': 70.361, 'avg_waiting_s': 3.947, 'avg_turnaround_s': 18.019, 'high_prio_avg_turnaround_s': 9.863, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 823.5, 'gpu_used_peak_mb': 823.5, 'gpu_delta_peak_mb': 0.0, 'executor': 'thread', 'policy': 'fcfs', 'slots': 3, 'device_kind': 'cpu', 'torch_threads_per_worker': 2, 'repeat': 3, 'quick': False, 'workload': 'cpu'}
+17:30:37 [MainProcess/MainThread] progress 34/36 | elapsed 1009s | eta 59s
+17:30:37 [MainProcess/MainThread] === [35/36] repeat 3: process-fcfs-3 on cpu
+17:30:37 [MainProcess/MainThread] executor=process policy=fcfs slots=3 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:30:41 [MainProcess/MainThread] 3 worker processes ready in 4.32s (pids [13944, 31612, 19576]), GPU used 823.4 MB
+17:30:41 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:30:41 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:30:41 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-2
+17:30:50 [MainProcess/MainThread] done  infer_batch_resnet18 ok 8.235s
+17:30:50 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-2
+17:30:52 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.745s
+17:30:52 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-2
+17:30:53 [MainProcess/MainThread] done  train_mobilenet ok 11.289s
+17:31:06 [MainProcess/MainThread] done  infer_offline_resnet18 ok 13.801s
+17:31:17 [MainProcess/MainThread] done  train_resnet18 ok 35.597s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         35.597 |          0.001 |         35.598 |                |            7.2 |         0.3056
+train_mobilenet |             ok |              2 |         11.289 |          0.001 |         11.291 |                |           22.7 |         0.2889
+infer_batch_resnet18 |             ok |              0 |          8.235 |          0.002 |          8.237 |                |           21.9 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |          2.745 |           8.24 |         10.985 |                |           65.6 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         13.801 |         10.987 |         24.788 |                |           26.1 |         0.9167
+summary: {'strategy': 'process-fcfs-3', 'tasks': 5, 'failed': 0, 'makespan_s': 35.6, 'sum_task_time_s': 71.667, 'avg_waiting_s': 3.846, 'avg_turnaround_s': 18.18, 'high_prio_avg_turnaround_s': 9.611, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 823.4, 'gpu_used_peak_mb': 823.4, 'gpu_delta_peak_mb': 0.0, 'executor': 'process', 'policy': 'fcfs', 'slots': 3, 'device_kind': 'cpu', 'startup_s': 4.318, 'torch_threads_per_worker': 2, 'worker_init_s_avg': 0.099, 'worker_restarts': 0, 'workers_idle_delta_mb': 0.0, 'context_mb_per_worker': 0.0, 'repeat': 3, 'quick': False, 'workload': 'cpu'}
+17:31:18 [MainProcess/MainThread] progress 35/36 | elapsed 1050s | eta 30s
+17:31:18 [MainProcess/MainThread] === [36/36] repeat 3: process-fcfs-6 on cpu
+17:31:18 [MainProcess/MainThread] executor=process policy=fcfs slots=6 device=cpu order=['train_resnet18', 'train_mobilenet', 'infer_batch_resnet18', 'infer_realtime_mobilenet', 'infer_offline_resnet18']
+17:31:23 [MainProcess/MainThread] 6 worker processes ready in 5.54s (pids [25532, 24356, 2824, 22068, 3028, 16712]), GPU used 823.4 MB
+17:31:23 [MainProcess/MainThread] dispatch train_resnet18 -> worker-0
+17:31:23 [MainProcess/MainThread] dispatch train_mobilenet -> worker-1
+17:31:23 [MainProcess/MainThread] dispatch infer_batch_resnet18 -> worker-2
+17:31:23 [MainProcess/MainThread] dispatch infer_realtime_mobilenet -> worker-3
+17:31:23 [MainProcess/MainThread] dispatch infer_offline_resnet18 -> worker-4
+17:31:26 [MainProcess/MainThread] done  infer_realtime_mobilenet ok 2.49s
+17:31:36 [MainProcess/MainThread] done  infer_batch_resnet18 ok 12.706s
+17:31:39 [MainProcess/MainThread] done  train_mobilenet ok 15.242s
+17:31:46 [MainProcess/MainThread] done  infer_offline_resnet18 ok 23.139s
+17:32:11 [MainProcess/MainThread] done  train_resnet18 ok 48.176s
+
+          name |         status |       priority |     duration_s |      waiting_s |   turnaround_s |  peak_alloc_mb | throughput_img_s |       accuracy
+train_resnet18 |             ok |              2 |         48.176 |          0.001 |         48.176 |                |            5.3 |         0.3056
+train_mobilenet |             ok |              2 |         15.242 |          0.001 |         15.244 |                |           16.8 |         0.2611
+infer_batch_resnet18 |             ok |              0 |         12.706 |          0.002 |         12.708 |                |           14.2 |         0.9167
+infer_realtime_mobilenet |             ok |              0 |           2.49 |          0.002 |          2.492 |                |           72.3 |         0.8389
+infer_offline_resnet18 |             ok |              1 |         23.139 |          0.003 |         23.142 |                |           15.6 |         0.9167
+summary: {'strategy': 'process-fcfs-6', 'tasks': 5, 'failed': 0, 'makespan_s': 48.179, 'sum_task_time_s': 101.753, 'avg_waiting_s': 0.002, 'avg_turnaround_s': 20.352, 'high_prio_avg_turnaround_s': 7.6, 'max_task_peak_alloc_mb': 0, 'gpu_used_before_mb': 823.4, 'gpu_used_peak_mb': 823.4, 'gpu_delta_peak_mb': 0.0, 'executor': 'process', 'policy': 'fcfs', 'slots': 6, 'device_kind': 'cpu', 'startup_s': 5.538, 'torch_threads_per_worker': 1, 'worker_init_s_avg': 0.118, 'worker_restarts': 0, 'workers_idle_delta_mb': 0.0, 'context_mb_per_worker': 0.0, 'repeat': 3, 'quick': False, 'workload': 'cpu'}
+17:32:13 [MainProcess/MainThread] progress 36/36 | elapsed 1105s | eta 0s
+17:32:13 [MainProcess/MainThread] results written to D:\AoL OS\results\final
