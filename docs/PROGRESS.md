@@ -1,18 +1,10 @@
 # Progress
 
-Work log of the project, one section per working session. Plan and pitfalls: `PLAN.md`. Commands: `README.md`.
+Work log of the project, one section per stage. Plan and pitfalls: `PLAN.md`. Commands: `../README.md`.
 The numbers used in the report are only those in `results/final/`; numbers below marked "dev" or "quick" are
 intermediate checks.
 
-```
-[████████████████] All 4 sessions done
-✔ Session 1  Setup + data + baseline sequential
-✔ Session 2  Q2: threading, multiprocessing, priority & scheduling comparison
-✔ Session 3  Q3: VRAM optimization  +  Q4: synchronization & failure handling
-✔ Session 4  Final run, charts, block diagram, report, cover, GitHub
-```
-
-## Session 1 - done (2026-11-25)
+## Stage 1 - done (2026-11-25)
 - `.venv` with Python 3.13.7, torch 2.11.0+cu128, torchvision 0.26, nvidia-ml-py, pandas, matplotlib, psutil, tqdm.
   Weights cache is redirected to `D:\AoL OS\.cache` (`TORCH_HOME`); pip installed with `--no-cache-dir`.
 - Dataset downloaded and extracted: 813 train / 180 test, 9 classes, no unreadable files.
@@ -24,7 +16,7 @@ intermediate checks.
 - Finding: `cudnn.benchmark=True` cost ~14 s per new input shape (`results/cudnn_benchmark_diag.txt`).
   Disabling it cut the quick run from 59 s to 2 s. Material for Q3 (an optimization with a high setup cost).
 
-## Session 2 - done (2026-11-25)
+## Stage 2 - done (2026-11-25)
 Code
 - `scheduler.py`: policies FCFS / Priority / SJF (SJF burst = exponential averaging, alpha 0.5, stored in
   `results/<out>/bursts.json`, updated from sequential runs only). Executors: sequential, thread (ready queue +
@@ -40,7 +32,7 @@ Code
   (each new thread/stream kept ~30-150 MB otherwise); `append_csv` rewrites the header when columns are added;
   process-mode VRAM sampling starts before spawning so CUDA contexts are counted.
 
-Dev results, 1 repeat each (`results/dev/`, produced with the session-2 code while the laptop was in use;
+Dev results, 1 repeat each (`results/dev/`, produced with the stage-2 code while the laptop was in use;
 NOT the final numbers)
 | GPU strategy | makespan | avg wait | high-prio turnaround | GPU VRAM delta |
 |---|---|---|---|---|
@@ -65,17 +57,17 @@ Findings
   time, Priority gives the lowest turnaround for urgent tasks (16.6 s -> 3.3 s).
 - One GPU = one time-shared resource: concurrency only cut makespan ~11 %, while every task got slower
   (realtime inference 2.5 s alone -> 19.4 s with 5 threads). Peak VRAM with 5 threads reached ~3.8 of 4.1 GB.
-  This motivated admission control (semaphore) and VRAM reduction in session 3.
+  This motivated admission control (semaphore) and VRAM reduction in stage 3.
 - Priority inversion: in thread mode the urgent thread had the highest thread + stream priority but still waited,
   because every CUDA launch needs the Python GIL, a lock that ignores priority. Separate processes (no shared GIL)
   ran the same task in 6.9 s instead of 19 s.
 - Process cost: ~5 s to spawn + import torch + create a CUDA context, and ~105 MB VRAM per worker context
-  (session-2 warm-up; the final run measured 14-15 s and ~126 MB with the extended warm-up of session 3).
+  (stage-2 warm-up; the final run measured 14-15 s and ~126 MB with the extended warm-up of stage 3).
 - CPU: 3 workers x 2 threads ~12 % faster than 1 x 6 threads; 6 x 1 thread was slower (49 s): oversubscription,
   6 model copies, cache/memory-bandwidth contention.
 - CUDA stream priority only works inside one context; between processes the GPU time-slices whole contexts.
 
-## Session 3 - done (2026-11-25)
+## Stage 3 - done (2026-11-25)
 Code
 - `run_optimizations.py` (Q3): batch_size, precision (both archs), grad_mode, allocator, result_cache
   (FIFO/LRU/OPT simulation + real timing), feature_cache, concurrent_amp (fp32 / amp_all / amp_selective).
@@ -101,15 +93,11 @@ Quick-mode findings (small subsets; the final numbers are in `results/final`)
   throughput +35 %, p50 latency 204 -> 68 ms.
 - supervisor: crashed worker (exit code 3) detected and respawned; corrupt batch skipped; NaN loss flagged.
 
-## Session 4 - done (2026-11-25)
+## Stage 4 - done (2026-11-25)
 - `run_final.ps1` ran 17:13-17:42 on the idle laptop, every step exit 0: Q2 36 runs (18.5 min), Q3 x3 (7.2 min),
   Q4 (2.5 min), charts. GPU memory used before the run: 692 MiB (desktop).
 - Outputs: `results/final/*.csv`, `results/final/charts/*.png` (12 charts), `results/final/report_tables.md`,
-  `report/block_diagram.png`, `report/report.md`.
-- Cover + formatting: `src/build_docx.py` (logo `report/binus_logo.png`, team names/NIM, A4, Times New Roman 12,
-  1.5 spacing, page numbers, bordered tables) -> `report/report.docx`, 26 pages, checked visually via Word -> PDF.
-- Pushed to the private repo https://github.com/yoisen06/padang001 (branch `main`) as
-  `yoisen06 <178902229+yoisen06@users.noreply.github.com>` (repo-local git config only). Not in the repository:
-  `.venv/`, `data/` (dataset, tensor cache, reference models), `.cache/`, `results/quick/` (see `.gitignore`).
-- Remaining for the team: class, lecturer and submission date on the cover (`[isi di sini]`), read and adapt the
-  wording, check the references, check the course's format rules and AI-use policy, understand the code for Q&A.
+  `report/block_diagram.png`.
+- Final report, added 2026-12-22: `report/report.pdf` (Indonesian, LaTeX, 26 pages).
+- Repository: https://github.com/yoisen06/padang001 (private). Not included: `.venv/`, `data/` (dataset, tensor
+  cache, reference models), `.cache/`, `results/quick/` (see `.gitignore`).

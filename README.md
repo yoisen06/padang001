@@ -7,7 +7,7 @@ system and the CUDA runtime schedule tasks, share memory and handle failures.
 Raihan Satya Natha Hamzah (2802468113)
 
 ## Deliverables
-- `report/report.docx` - report with cover page (also `report/report.md`)
+- `report/report.pdf` - final report (in Indonesian)
 - `report/block_diagram.png` - Q1 block diagram
 - `results/final/` - final measurements (CSV), logs, `charts/`, `report_tables.md`
 - `src/` - all code; `run_final.ps1` reruns every measurement (~28 min) and the charts
@@ -41,11 +41,10 @@ recreate them. Without a GPU the code runs on the CPU (`--device cpu` for `run_s
 # full measurements used in the report (close other apps, plug in the charger)
 powershell -ExecutionPolicy Bypass -File .\run_final.ps1
 
-# single strategy, summary, figures, report
+# single strategy, summary, block diagram
 & $py src\run_strategies.py --executor thread --policy priority --slots 2
 & $py src\show_results.py final
 & $py src\draw_diagram.py
-& $py src\build_docx.py          # report.md -> report.docx (cover, formatting)
 ```
 Executors: `sequential`, `thread` (concurrent, one process / one CUDA context), `process`
 (parallel, spawn, one CUDA context per worker). Policies: `fcfs`, `priority`, `sjf`.
@@ -68,8 +67,7 @@ Executors: `sequential`, `thread` (concurrent, one process / one CUDA context), 
 | `src/show_results.py` | summary table per strategy |
 | `src/make_charts.py` | charts + `report_tables.md` |
 | `src/draw_diagram.py` | block diagram -> `report/block_diagram.png` |
-| `src/build_docx.py` | builds `report/report.docx` from `report/report.md` |
-| `PLAN.md` | project decisions, rubric mapping, Windows pitfalls |
-| `PROGRESS.md` | work log per session: what was built, bugs fixed, intermediate findings |
+| `docs/PLAN.md` | project decisions, rubric mapping, Windows pitfalls |
+| `docs/PROGRESS.md` | work log per stage: what was built, bugs fixed, intermediate findings |
 | `results/final/` | measurements used in the report |
-| `results/dev/` | early full-size trial run (session 2 code, 1 repeat); not used in the report |
+| `results/dev/` | early full-size trial run (stage 2 code, 1 repeat); not used in the report |
